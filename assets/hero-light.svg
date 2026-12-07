@@ -1,41 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
   <defs>
-    <linearGradient id="cursorGrad" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="heroCursorGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#24292f"/>
       <stop offset="100%" stop-color="#57606a"/>
     </linearGradient>
     <clipPath id="heroClip">
-      <rect x="60" y="100" width="0" height="150">
-        <animate attributeName="width" from="0" to="700" begin="0s" dur="7.2s" fill="freeze"/>
+      <rect x="60" y="104" width="0" height="148">
+        <animate attributeName="width" from="0" to="620" begin="0s" dur="8s" fill="freeze"/>
       </rect>
     </clipPath>
   </defs>
   <rect width="900" height="300" fill="#ffffff"/>
-  <!-- Terminal window -->
-  <rect x="40" y="40" width="820" height="220" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-  <!-- Window controls -->
-  <circle cx="70" cy="60" r="5" fill="#ff5f56"/>
-  <circle cx="90" cy="60" r="5" fill="#febc2e"/>
-  <circle cx="110" cy="60" r="5" fill="#28c840"/>
-  <!-- Title -->
-  <text x="140" y="64" fill="#24292f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">geeky-hamster@mumbai: ~</text>
-  <!-- Terminal content -->
-  <g clip-path="url(#heroClip)" fill="#24292f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
-    <text x="70" y="120">$ whoami</text>
-    <text x="100" y="138" fill="#57606a">soham :: MCA student · builder · aspiring security engineer</text>
-    <text x="70" y="156">$ cat focus.txt</text>
-    <text x="100" y="174" fill="#57606a">secure backends · distributed systems · blockchain · cybersecurity</text>
-    <text x="70" y="192">$ ls ~/projects --featured</text>
-    <text x="100" y="210" fill="#1a7f37">LendLoop AI-Monitor EchoWraith BOUND CanteenOS security-lab</text>
-    <text x="70" y="228">$ sudo hamster-wheel --spin</text>
-    <text x="100" y="246" fill="#0969da">[ok] shipping continues...</text>
+  <rect x="40" y="40" width="820" height="220" rx="12" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <rect x="40" y="40" width="820" height="34" rx="12" fill="#ffffff"/>
+  <path d="M 40 74 Q 40 74 52 74 L 52 74 Q 64 74 64 74 L 760 74 Q 860 74 860 74 L 860 74 Q 860 74 848 74 Z" fill="#f6f8fa"/>
+  <circle cx="68" cy="57" r="5.5" fill="#ff5f56"/>
+  <circle cx="88" cy="57" r="5.5" fill="#febc2e"/>
+  <circle cx="108" cy="57" r="5.5" fill="#28c840"/>
+  <text x="140" y="61" fill="#24292f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600">geeky-hamster@mumbai</text>
+  <text x="320" y="61" fill="#57606a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">:~$</text>
+  <g clip-path="url(#heroClip)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+    <text x="70" y="128" fill="#0969da">$ whoami</text>
+    <text x="102" y="146" fill="#24292f">soham</text>
+    <text x="146" y="146" fill="#57606a">· MCA student · builder · aspiring security engineer</text>
+    <text x="70" y="168" fill="#0969da">$ cat stack.txt</text>
+    <text x="102" y="186" fill="#24292f">Java 21 · Spring Boot · React 18 · Vite</text>
+    <text x="102" y="204" fill="#24292f">PostgreSQL · Redis · Linux · GitHub Actions · CodeQL</text>
+    <text x="70" y="226" fill="#0969da">$ ls ~/projects --featured</text>
+    <text x="102" y="244" fill="#1a7f37">EchoWraith  BOUND  NETRA  security-lab</text>
+    <text x="70" y="266" fill="#0969da">$ sudo hamster-wheel --spin</text>
+    <text x="102" y="284" fill="#9a6700">[ok] shipping continues…</text>
   </g>
-  <!-- Blinking cursor -->
-  <rect x="70" y="108" width="10" height="18" fill="url(#cursorGrad)">
+  <rect x="70" y="116" width="9" height="16" fill="url(#heroCursorGrad)">
     <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
   </rect>
-  <!-- Hamster on the right -->
-  <text x="640" y="180" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">(\_ /)</text>
-  <text x="635" y="205" fill="#24292f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">(•ᴥ•)</text>
-  <text x="620" y="230" fill="#57606a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18">/|   |\</text>
+  <g transform="translate(650, 160)">
+    <text x="0" y="0" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">(\_ /)</text>
+    <text x="-4" y="24" fill="#24292f" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">(•ᴥ•)</text>
+    <text x="-16" y="48" fill="#57606a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">/|   |\</text>
+    <text x="-8" y="70" fill="#57606a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">security · ops · hamster</text>
+  </g>
 </svg>

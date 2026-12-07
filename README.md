@@ -12,9 +12,9 @@
 
 MCA student in Mumbai, also pursuing a BSc in Data Science at IIT Madras. I build backend-heavy systems and I'm steering towards **cybersecurity**: threat modelling, secure design, and breaking things on purpose so I can fix them properly.
 
-- 🔭 Currently building: **LendLoop hardening / NETRA**
+- 🔭 Currently building: **security-lab** · hardening **BOUND** and **EchoWraith**
 - 🌱 Learning: **web app security, network fundamentals, threat modelling (STRIDE)**
-- 🏆 Smart India Hackathon 2026: team lead, **NETRA** (disaster rescue orchestration and telemetry mapping)
+- 🏆 Smart India Hackathon 2026: team lead, **NETRA** — disaster rescue orchestration and telemetry mapping (passed internal hackathon, SIH mains)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
@@ -45,93 +45,58 @@ MCA student in Mumbai, also pursuing a BSc in Data Science at IIT Madras. I buil
 <tr>
 <td width="50%" valign="top">
 
-### [LendLoop](https://github.com/geeky-hamster/lendloop)
-Peer-to-Peer Community Item-Sharing Platform (MCA project)
-`Java 21 · Spring Boot · React 18 · Vite · PostgreSQL · Redis`
-MCA project · threat model included
-
-</td>
-<td width="50%" valign="top">
-
 ### [EchoWraith](https://github.com/geeky-hamster/EchoWraith)
 Stealth Cybersecurity Reconnaissance Framework
 `Python · Linux`
-Spectral WiFi security framework for ethical hackers and admins
+Spectral WiFi security framework that maps network vulnerabilities with a minimal footprint, for ethical hackers and admins.
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### [BOUND](https://github.com/geeky-hamster/BOUND)
 Offline Post-Quantum Forensic Document Attribution
 `Python · ML-KEM-768 · ML-DSA-65 · AES-256-GCM`
-Post-quantum forensic watermarking and tamper-evident ledger
-
-</td>
-<td width="50%" valign="top">
-
-### [Sponnect](https://github.com/geeky-hamster/sponnect)
-Influencer Engagement & Sponsorship Coordination Platform
-`Vue · Flask · Python · SQLite · Redis`
-Campaign management and ad request system for sponsors and influencers
+Real post-quantum cryptography with invisible forensic watermarking and a tamper-evident multi-node ledger. Used for SIH 2026 mains.
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### [NLP Comment Categorization](https://github.com/geeky-hamster/MLP_Project_Comment_Category_Prediction)
-Multi-class classification pipeline for user comments
-`Python · Jupyter Notebook · ML`
-Text semantics and engagement metadata categorization for imbalanced datasets
+### [NETRA](https://github.com/geeky-hamster/geeky-hamster)
+Smart India Hackathon 2026 — Disaster Rescue Orchestration
+`Team lead · team of 6`
+Network-resilient Emergency Triage and Response Assistance: disaster rescue orchestration and telemetry mapping. Passed internal hackathon; SIH mains.
 
 </td>
 <td width="50%" valign="top">
 
 ### [security-lab](https://github.com/geeky-hamster/security-lab)
-Security learning log, writeups, and notes
+Security Learning Log & Writeups
 `Documentation · Roadmap`
-Security learning scaffold in progress
+Security learning scaffold: writeup templates, learning log, OWASP Top 10 notes, and a threat-modelling roadmap. Work in progress.
 
 </td>
 </tr>
 </table>
 
-<details>
-<summary><b>🔍 Engineering decisions: LendLoop</b> (click to expand)</summary>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
+  <img alt="" src="assets/divider-dark.svg" width="900">
+</picture>
 
-- **Pessimistic locking on bookings** to prevent double-booking under concurrent requests.
-- **Credit ledger pattern** so trust credits stay consistent and auditable (append-only entries instead of mutable balances).
-- **Three distinct Redis use cases**, each chosen for a different semantic need.
-- **Booking state machine** with explicit allowed transitions.
-- Full write-up: [`docs/THREAT_MODEL.md`](https://github.com/geeky-hamster/lendloop/blob/main/docs/THREAT_MODEL.md)
+## 🛡️ Security posture
 
-</details>
+| Focus | Status |
+|-------|--------|
+| Threat modelling (STRIDE) | ✅ LendLoop threat model documented |
+| Secret scanning | ✅ gitleaks clean on flagships |
+| SAST (CodeQL) | ✅ Configured on flagships |
+| Dependabot | ✅ Weekly dependency updates |
+| SECURITY.md | ✅ Private vulnerability reporting enabled |
 
-<details>
-<summary><b>More projects</b></summary>
-
-- gruvxmo — xmonad config based on gruvbox palette (10 stars)
-- mentoring_platform — mentorship platform (Python, Mako, PostgreSQL)
-- Quizmaster — quiz application (TypeScript)
-- DeadMansSwitch — dead man's switch service (JavaScript, Solidity)
-- uniSync — cross-platform sync tool (Dart, Kotlin)
-
-</details>
-
-## 🛡️ Security posture of my flagship repos
-
-| Repo | CodeQL | Dependabot | SECURITY.md | Secret scan | Threat model |
-|------|--------|------------|-------------|-------------|--------------|
-| LendLoop | — | — | — | ✅ clean | — |
-| EchoWraith | — | — | — | ✅ clean | — |
-| BOUND | — | — | — | ✅ clean | — |
-| Sponnect | — | — | — | ✅ clean | — |
-| MLP_Project_Comment_Category_Prediction | — | — | — | ✅ clean | — |
-| security-lab | — | — | — | ✅ clean | — |
-
-<sub>Secret scan status from gitleaks at time of profile setup. CodeQL, Dependabot, and SECURITY.md are being added to each flagship (Phase 4).</sub>
+<sub>Security posture reflects work done on flagship repos. Every third-party GitHub Action is pinned to a commit SHA.</sub>
 
 ## 🧭 Journey
 
@@ -155,10 +120,11 @@ timeline
 ## 🔥 Recent activity
 
 <!--ACTIVITY:START-->
-- push to [geeky-hamster/cake-portfolio](https://github.com/geeky-hamster/cake-portfolio) · 1 day ago
+- pullrequest to [geeky-hamster/lendloop](https://github.com/geeky-hamster/lendloop) · 10m ago
+- issuecomment to [geeky-hamster/lendloop](https://github.com/geeky-hamster/lendloop) · 5m ago
+- pullrequest to [geeky-hamster/lendloop](https://github.com/geeky-hamster/lendloop) · 15m ago
+- push to [geeky-hamster/cake-portfolio](https://github.com/geeky-hamster/cake-portfolio) · 1d ago
 <!--ACTIVITY:END-->
-
-
 
 
 <p align="center">
