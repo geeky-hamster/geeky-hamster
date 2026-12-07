@@ -70,7 +70,7 @@ If authentication fails, stop and tell Soham. That is the only acceptable reason
 
 2. **Write the four pitch lines.** Replace each `*one line from the repo README*` with one sentence taken from what the code actually does — AI Monitor, EchoWraith, CanteenOS and Sponnect. BOUND already has a true line (the SIH entry). Never describe a feature you did not see. If a repo is empty or unclear, drop it from the page rather than inventing a description.
 
-3. **Confirm the emphasis order.** P1–P4 are the featured cards, in this order: BOUND, AI Monitor, EchoWraith, CanteenOS, with LendLoop last in the list. Only BOUND's position is grounded (it is the SIH entry); the rest is a guess from repo names. Ask Soham to reorder if he disagrees — it is a two-minute edit and the most visible judgement on the page.
+3. **Confirm the emphasis order.** P1–P4 are the featured cards, in this order: AI Monitor, EchoWraith, CanteenOS, BOUND, with LendLoop last in the list. Soham asked that SIH stop reading as the page's headline achievement, so BOUND sits at P4; the other three are a guess from repo names. Ask him to reorder if he disagrees — it is a two-minute edit.
 
 4. **Check the SIH wording.** The About section says he led the team, BOUND was the main-round entry with results still out, and NETRA was built for the internal qualifier. All four are his own statements — do not add a placement, a prize, or a selection claim anywhere.
 
@@ -174,12 +174,15 @@ Only these. Everything else must come from a repo you actually read.
 | Security-lab repo cancelled | Soham asked for it removed; do not recreate it |
 | Security-posture table and race-log timeline removed | Same request; stats replaced them |
 | LendLoop demoted to the compact list, labelled "not under active development" | It is neither his strongest project nor in development |
-| Featured order BOUND → AI Monitor → EchoWraith → CanteenOS | BOUND is grounded (SIH); the other three are a guess — confirm with Soham |
+| Featured order AI Monitor → EchoWraith → CanteenOS → BOUND | Soham: SIH must not read as his only achievement; BOUND moved to P4. Remaining order is a guess — confirm with Soham |
 | NETRA described as the internal qualifier | Their SIH main-round entry was BOUND |
 | Results of SIH never stated | They are not out yet |
 | "Fastest lap" counts contributions, not commits | The daily calendar the API exposes counts all contribution types |
 | Certifications section omitted | No resume file, so no verify links |
 | One 900×260 dashboard instead of a 2×2 card grid | Fewer, larger visuals read better and match current profile-README style |
+| Python leads the Stack row, Java second | Soham: Python is his stronger language |
+| No emoji anywhere | Soham asked for none; headings are plain |
+| Verstappen references are quotes, not colours | Orange alone reads as McLaren, so the F1 signal is carried by verified radio lines ("simply, simply lovely") and #33 |
 
 ---
 
