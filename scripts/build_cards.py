@@ -203,10 +203,11 @@ def dashboard_card(theme: dict, data: dict, weeks: list, langs: list[tuple[str, 
     # first three and folds the rest into "other" so the percentages total 100
     body.append(language_bar(t, langs, 26, 176, 848, 8))
     if len(langs) > 3:
-        head = langs[:3]
-        items = head + [("other", max(100.0 - sum(p for _, p in head), 0.0))]
+        head = [(n, round(p)) for n, p in langs[:3]]
+        other_pct = max(100 - sum(p for _, p in head), 0)
+        items = head + [("other", other_pct)]
     else:
-        items = langs
+        items = [(n, round(p)) for n, p in langs]
     for i, (name, pct) in enumerate(items):
         x = 26 + i * 212
         colour = t["muted"] if name == "other" else LANG_COLOURS.get(name, "#8b949e")
@@ -215,7 +216,7 @@ def dashboard_card(theme: dict, data: dict, weeks: list, langs: list[tuple[str, 
             f'<text x="{x + 15}" y="{200}" font-family="{FONT}" font-size="10.5" '
             f'fill="{t["text"]}">{esc(name)}</text>\n'
             f'<text x="{x + 150}" y="{200}" font-family="{FONT}" font-size="10.5" '
-            f'fill="{t["muted"]}">{pct:.0f}%</text>\n'
+            f'fill="{t["muted"]}">{pct}%</text>\n'
         )
 
     body.append(
@@ -264,14 +265,21 @@ def language_bar(theme: dict, langs: list[tuple[str, float]], x: int, y: int,
     t = theme
     if not langs:
         return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{t["track"]}"/>\n'
-    parts = [f'<clipPath id="lang"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4"/></clipPath>\n',
-             '<g clip-path="url(#lang)">']
-    cursor = x
-    for i, (name, pct) in enumerate(langs):
+    parts = [
+        f'<clipPath id="lang"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4"/></clipPath>\n',
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{t["track"]}"/>\n',
+        '<g clip-path="url(#lang)">',
+    ]
+    cursor = float(x)
+    for name, pct in langs:
         seg = w * pct / 100
         parts.append(f'<rect x="{cursor:.2f}" y="{y}" width="{seg:.2f}" height="{h}" '
                      f'fill="{LANG_COLOURS.get(name, "#8b949e")}"/>')
         cursor += seg
+    remainder = (x + w) - cursor
+    if remainder > 0.5:
+        parts.append(f'<rect x="{cursor:.2f}" y="{y}" width="{remainder:.2f}" height="{h}" '
+                     f'fill="{t["muted"]}"/>')
     parts.append("</g>\n")
     return "".join(parts)
 
@@ -279,7 +287,7 @@ def language_bar(theme: dict, langs: list[tuple[str, float]], x: int, y: int,
 def laps_strip(theme: dict, data: dict) -> str:
     """Compact lap counter: 1 commit = 1 lap, tyre rotating slowly."""
     t = theme
-    cx, cy, r = 58, 50, 20
+    cx, cy, r = 58, 53, 20
     tyre = (
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["border"]}" stroke-width="6"/>\n'
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["accent"]}" stroke-width="6" '
