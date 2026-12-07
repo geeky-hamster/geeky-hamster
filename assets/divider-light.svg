@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="24" viewBox="0 0 900 24">
+  <rect width="900" height="24" fill="#ffffff"/>
+  <line x1="40" y1="12" x2="860" y2="12" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="450" cy="12" r="6" fill="none" stroke="#0969da" stroke-width="2">
+    <animateTransform attributeName="transform" type="rotate" from="0 450 12" to="360 450 12" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <line x1="450" y1="6" x2="450" y2="18" stroke="#0969da" stroke-width="2"/>
+  <line x1="444" y1="6" x2="456" y2="18" stroke="#0969da" stroke-width="2"/>
+  <line x1="456" y1="6" x2="444" y2="18" stroke="#0969da" stroke-width="2"/>
+</svg>
