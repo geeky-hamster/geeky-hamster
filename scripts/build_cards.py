@@ -1,29 +1,30 @@
 #!/usr/bin/env python3
-"""Generate the profile's self-hosted SVG cards and refresh the activity block.
+"""Generate the profile's self-hosted SVG stats and refresh the activity block.
 
-Everything on the profile page that looks like a third-party stat service is
-rendered here instead, from the GitHub API, into six static SVGs (three cards,
-each in a dark and a light variant).
+Two images are rendered, each in a dark and a light variant:
+
+    assets/cards/dashboard-*.svg   900x260  four headline numbers, a 52-week
+                                             contribution heatmap, language bar
+    assets/cards/laps-*.svg        900x96   lap counter (1 commit = 1 lap)
 
 Usage
-    python scripts/build_cards.py              # normal run (needs GITHUB_TOKEN)
-    python scripts/build_cards.py --dry-run    # write to a temp dir, touch nothing
-    python scripts/build_cards.py --placeholder  # offline layout check, no API calls
+    python scripts/build_cards.py               # normal run (needs GITHUB_TOKEN)
+    python scripts/build_cards.py --dry-run     # write to a temp dir, touch nothing
+    python scripts/build_cards.py --placeholder # offline layout check, no API calls
 
 Environment
     GITHUB_TOKEN              required for a real run
     GITHUB_REPOSITORY_OWNER   defaults to "geeky-hamster"
 
-The script is deliberately fail-soft: any API problem leaves the existing files
-untouched, prints a warning and exits 0, so a red workflow never blocks the
-profile. Files are written only when their bytes actually change.
+Fail-soft by design: any API problem leaves the existing files untouched, prints
+a warning and exits 0, so a red workflow never blocks the profile. Files are
+written only when their bytes actually change.
 """
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
 import os
 import shutil
 import sys
@@ -33,7 +34,7 @@ from xml.sax.saxutils import escape
 
 try:
     import requests
-except ImportError:  # pragma: no cover - requests is installed by the workflow
+except ImportError:  # pragma: no cover - installed by the workflow
     requests = None
 
 OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER") or "geeky-hamster"
@@ -41,8 +42,9 @@ API = "https://api.github.com"
 GRAPHQL = "https://api.github.com/graphql"
 UA = "geeky-hamster-profile-cards"
 
-CARD_W, CARD_H = 495, 195
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 THEMES = {
     "dark": {
@@ -51,6 +53,7 @@ THEMES = {
         "cyan": "#58a6ff", "amber": "#d29922", "accent": "#ff7a1a",
         "purple": "#a371f7", "dot1": "#ff5f56", "dot2": "#ffbd2e",
         "dot3": "#27c93f", "track": "#21262d",
+        "heat": ["#21262d", "#0e4429", "#006d32", "#26a641", "#39d353"],
     },
     "light": {
         "bg": "#ffffff", "panel": "#f6f8fa", "border": "#d0d7de",
@@ -58,6 +61,7 @@ THEMES = {
         "cyan": "#0969da", "amber": "#9a6700", "accent": "#c2410c",
         "purple": "#8250df", "dot1": "#e5534b", "dot2": "#d4a72c",
         "dot3": "#57ab5a", "track": "#eaeef2",
+        "heat": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
     },
 }
 
@@ -69,7 +73,7 @@ LANG_COLOURS = {
     "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Kotlin": "#a97bff",
     "Go": "#00add8", "Rust": "#dea584", "Ruby": "#701516", "PHP": "#4f5d95",
     "Vue": "#41b883", "Dockerfile": "#384d54", "HCL": "#844fba",
-    "Makefile": "#427819", "Batchfile": "#c1f12e", "TeX": "#3d6117",
+    "Makefile": "#427819", "TeX": "#3d6117", "Batchfile": "#c1f12e",
     "Assembly": "#6e4c13", "Solidity": "#aa6746", "Dart": "#00b4ab",
 }
 NOISE = {"HTML", "CSS", "Jupyter Notebook", "SCSS"}
@@ -79,7 +83,7 @@ MARK_END = "<!--ACTIVITY:END-->"
 
 
 # --------------------------------------------------------------------------- #
-# small helpers
+# helpers
 # --------------------------------------------------------------------------- #
 
 def esc(value) -> str:
@@ -101,16 +105,15 @@ def write_if_changed(path: Path, content: str) -> bool:
 
 
 def relative_time(when: dt.datetime, now: dt.datetime) -> str:
-    delta = now - when
-    seconds = max(int(delta.total_seconds()), 0)
+    seconds = max(int((now - when).total_seconds()), 0)
     if seconds < 60:
         return "just now"
     if seconds < 3600:
-        minutes = seconds // 60
-        return f"{minutes} minute{'s' if minutes != 1 else ''} ago"
+        n = seconds // 60
+        return f"{n} minute{'s' if n != 1 else ''} ago"
     if seconds < 86400:
-        hours = seconds // 3600
-        return f"{hours} hour{'s' if hours != 1 else ''} ago"
+        n = seconds // 3600
+        return f"{n} hour{'s' if n != 1 else ''} ago"
     days = seconds // 86400
     if days < 30:
         return f"{days} day{'s' if days != 1 else ''} ago"
@@ -125,14 +128,13 @@ def relative_time(when: dt.datetime, now: dt.datetime) -> str:
 # SVG scaffolding
 # --------------------------------------------------------------------------- #
 
-def frame(theme: dict, name: str, aria: str, body: str) -> str:
-    """Card shell: rounded panel, border, three window-control dots, "$ ~/name"."""
+def frame(theme: dict, name: str, width: int, height: int, aria: str, body: str) -> str:
     t = theme
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" '
-        f'viewBox="0 0 {CARD_W} {CARD_H}" role="img" aria-labelledby="t">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="t">\n'
         f'<title id="t">{esc(aria)}</title>\n'
-        f'<rect x="0.5" y="0.5" width="{CARD_W - 1}" height="{CARD_H - 1}" rx="10" '
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="10" '
         f'fill="{t["panel"]}" stroke="{t["border"]}"/>\n'
         f'<circle cx="25" cy="20" r="3.5" fill="{t["dot1"]}" opacity="0.75"/>\n'
         f'<circle cx="36" cy="20" r="3.5" fill="{t["dot2"]}" opacity="0.75"/>\n'
@@ -144,15 +146,14 @@ def frame(theme: dict, name: str, aria: str, body: str) -> str:
     )
 
 
-def row(theme: dict, y: int, label: str, value: str, colour: str | None = None,
-        value_size: float = 13.5) -> str:
+def stat_block(theme: dict, x: int, label_y: int, label: str, value: str) -> str:
     t = theme
     return (
-        f'<text x="26" y="{y}" font-family="{FONT}" font-size="11.5" '
-        f'fill="{t["muted"]}">{esc(label)}</text>\n'
-        f'<text x="{CARD_W - 26}" y="{y}" text-anchor="end" font-family="{FONT}" '
-        f'font-size="{value_size}" font-weight="600" fill="{colour or t["text"]}" '
-        f'font-variant-numeric="tabular-nums">{esc(value)}</text>\n'
+        f'<text x="{x}" y="{label_y}" font-family="{FONT}" font-size="10" '
+        f'letter-spacing="0.5" fill="{t["muted"]}">{esc(label)}</text>\n'
+        f'<text x="{x}" y="{label_y + 26}" font-family="{FONT}" font-size="24" '
+        f'font-weight="600" fill="{t["text"]}" font-variant-numeric="tabular-nums">'
+        f'{esc(value)}</text>\n'
     )
 
 
@@ -160,110 +161,152 @@ def row(theme: dict, y: int, label: str, value: str, colour: str | None = None,
 # cards
 # --------------------------------------------------------------------------- #
 
-def stats_card(theme: dict, data: dict) -> str:
+def dashboard_card(theme: dict, data: dict, weeks: list, langs: list[tuple[str, float]]) -> str:
     t = theme
-    segments = (t["purple"], t["green"], t["amber"])
-    seg_w, gap = (CARD_W - 52 - 8) / 3, 4
-    bar = "".join(
-        f'<rect x="{26 + i * (seg_w + gap):.1f}" y="33" width="{seg_w:.1f}" '
-        f'height="3" rx="1.5" fill="{c}"/>'
-        for i, c in enumerate(segments)
+    body = []
+
+    body.append(
+        f'<text x="874" y="24" text-anchor="end" font-family="{FONT}" font-size="9.5" '
+        f'letter-spacing="0.6" fill="{t["muted"]}">LAST 52 WEEKS</text>\n'
     )
-    rows = [
-        ("public repos", fmt(data.get("repos"))),
-        ("stars earned", fmt(data.get("stars"))),
-        ("followers", fmt(data.get("followers"))),
-        ("commits · last year", fmt(data.get("commits"))),
-        ("pull requests · last year", fmt(data.get("prs"))),
-    ]
-    body = bar + "".join(row(t, 70 + i * 26, label, value) for i, (label, value) in enumerate(rows))
-    aria = ("GitHub stats card: public repositories, stars earned, followers, "
-            "commits in the last year, pull requests in the last year")
-    return frame(theme, "stats", aria, body)
 
+    # sector bar: three thin timing colours across the top edge (decorative)
+    seg_w, gap = (848 - 8) / 3, 4
+    for i, colour in enumerate((t["purple"], t["green"], t["amber"])):
+        body.append(
+            f'<rect x="{26 + i * (seg_w + gap):.1f}" y="38" width="{seg_w:.1f}" '
+            f'height="3" rx="1.5" fill="{colour}"/>\n'
+        )
 
-def languages_card(theme: dict, langs: list[tuple[str, float]]) -> str:
-    t = theme
-    x0, y0, w, h = 26, 52, CARD_W - 52, 14
-    parts = []
-    if not langs:
-        parts.append(
-            f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="7" fill="{t["track"]}"/>'
+    # headline numbers, 2x2 on the left
+    body.append(stat_block(t, 26, 72, "REPOS", fmt(data.get("repos"))))
+    body.append(stat_block(t, 176, 72, "STARS", fmt(data.get("stars"))))
+    body.append(stat_block(t, 26, 130, "FOLLOWERS", fmt(data.get("followers"))))
+    body.append(stat_block(t, 176, 130, "COMMITS · 12 MO", fmt(data.get("commits"))))
+
+    body.append(heatmap(t, weeks, 336, 66))
+    body.append(
+        f'<text x="751" y="150" font-family="{FONT}" font-size="9" '
+        f'fill="{t["muted"]}">less</text>\n'
+    )
+    for i in range(5):
+        body.append(
+            f'<rect x="{776 + i * 11}" y="143" width="8" height="8" rx="2" '
+            f'fill="{t["heat"][i]}"/>\n'
         )
-        parts.append(
-            f'<text x="{x0}" y="{y0 + 46}" font-family="{FONT}" font-size="11.5" '
-            f'fill="{t["muted"]}">populated on the first workflow run</text>\n'
-        )
+    body.append(
+        f'<text x="836" y="150" font-family="{FONT}" font-size="9" '
+        f'fill="{t["muted"]}">more</text>\n'
+    )
+
+    # top languages: one stacked bar plus an inline legend; the legend names the
+    # first three and folds the rest into "other" so the percentages total 100
+    body.append(language_bar(t, langs, 26, 176, 848, 8))
+    if len(langs) > 3:
+        head = langs[:3]
+        items = head + [("other", max(100.0 - sum(p for _, p in head), 0.0))]
     else:
-        bar = []
-        cursor = x0
-        for i, (name, pct) in enumerate(langs):
-            seg = w * pct / 100
-            right = 7 if i == len(langs) - 1 else 0
-            bar.append(
-                f'<rect x="{cursor:.2f}" y="{y0}" width="{seg:.2f}" height="{h}" '
-                f'rx="{right}" fill="{LANG_COLOURS.get(name, "#8b949e")}"/>'
-            )
-            cursor += seg
-        parts.append(
-            f'<clipPath id="bar"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="7"/></clipPath>\n'
-            f'<g clip-path="url(#bar)">{"".join(bar)}</g>\n'
+        items = langs
+    for i, (name, pct) in enumerate(items):
+        x = 26 + i * 212
+        colour = t["muted"] if name == "other" else LANG_COLOURS.get(name, "#8b949e")
+        body.append(
+            f'<circle cx="{x + 4}" cy="{196}" r="4" fill="{colour}"/>\n'
+            f'<text x="{x + 15}" y="{200}" font-family="{FONT}" font-size="10.5" '
+            f'fill="{t["text"]}">{esc(name)}</text>\n'
+            f'<text x="{x + 150}" y="{200}" font-family="{FONT}" font-size="10.5" '
+            f'fill="{t["muted"]}">{pct:.0f}%</text>\n'
         )
-        for i, (name, pct) in enumerate(langs[:6]):
-            col = i % 2
-            line = i // 2
-            cx = 26 + col * 224
-            cy = 98 + line * 25
-            parts.append(
-                f'<rect x="{cx}" y="{cy - 7}" width="8" height="8" rx="2" '
-                f'fill="{LANG_COLOURS.get(name, "#8b949e")}"/>\n'
-                f'<text x="{cx + 15}" y="{cy}" font-family="{FONT}" font-size="11.5" '
-                f'fill="{t["text"]}">{esc(name)}</text>\n'
-                f'<text x="{cx + 176}" y="{cy}" text-anchor="end" font-family="{FONT}" '
-                f'font-size="11.5" fill="{t["muted"]}">{pct:.0f}%</text>\n'
-            )
-    aria = "Top languages by bytes of code, as a stacked bar with a legend"
-    return frame(theme, "languages", aria, "".join(parts))
 
-
-def laps_card(theme: dict, data: dict) -> str:
-    """Lap counter: 1 commit = 1 lap, with a slowly rotating tyre glyph."""
-    t = theme
-    cx, cy, r = 431, 110, 30
-    ring = t["border"]
-    tyre = (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ring}" stroke-width="8"/>\n'
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["accent"]}" '
-        f'stroke-width="8" stroke-linecap="round" stroke-dasharray="47 142" '
-        f'transform="rotate(-90 {cx} {cy})">'
-        f'<animateTransform attributeName="transform" type="rotate" '
-        f'from="0 {cx} {cy}" to="360 {cx} {cy}" dur="14s" repeatCount="indefinite"/>'
-        f'</circle>\n'
-        f'<circle cx="{cx}" cy="{cy}" r="{r - 12}" fill="none" stroke="{ring}" '
-        f'stroke-width="1" opacity="0.7"/>\n'
+    body.append(
+        f'<text x="26" y="232" font-family="{FONT}" font-size="9" letter-spacing="0.4" '
+        f'fill="{t["muted"]}">self-hosted · rendered from the GitHub API twice a day</text>\n'
     )
-    blocks = [
-        ("laps this month", fmt(data.get("month")), t["text"], 19),
-        ("laps this year", fmt(data.get("year")), t["text"], 19),
-        ("fastest lap", data.get("best") or "—", t["purple"], 14),
+
+    aria = ("GitHub dashboard: public repositories, stars, followers and commits over the last "
+            "year, a 52-week contribution heatmap, and top languages by bytes of code")
+    return frame(theme, "github", 900, 260, aria, "".join(body))
+
+
+def heatmap(theme: dict, weeks: list, x0: int, y0: int, cell: int = 8, step: int = 10) -> str:
+    """One <path> per intensity level - 364 <rect>s would blow the 30 KB budget."""
+    t = theme
+    out = []
+    if not weeks:
+        weeks = [[{"date": "", "count": 0} for _ in range(7)] for _ in range(52)]
+    weeks = weeks[-52:]  # keep the most recent year, including the partial week
+
+    buckets: dict[int, list[str]] = {0: [], 1: [], 2: [], 3: [], 4: []}
+    last_month = None
+    for wi, week in enumerate(weeks):
+        first = week[0].get("date") if week else None
+        if first and len(first) == 10:
+            month = first[5:7]
+            if month != last_month:
+                out.append(
+                    f'<text x="{x0 + wi * step}" y="{y0 - 6}" font-family="{FONT}" '
+                    f'font-size="8" fill="{t["muted"]}">{MONTHS[int(month) - 1]}</text>'
+                )
+                last_month = month
+        for di, day in enumerate(week[:7]):
+            count = day.get("count") or 0
+            level = 0 if count <= 0 else 1 if count <= 2 else 2 if count <= 5 else 3 if count <= 9 else 4
+            buckets[level].append(f'M{x0 + wi * step} {y0 + di * step}h{cell}v{cell}h-{cell}z')
+
+    for level, squares in buckets.items():
+        if squares:
+            out.append(f'<path d="{"".join(squares)}" fill="{t["heat"][level]}"/>')
+    return "".join(out)
+
+
+def language_bar(theme: dict, langs: list[tuple[str, float]], x: int, y: int,
+                 w: int, h: int) -> str:
+    t = theme
+    if not langs:
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{t["track"]}"/>\n'
+    parts = [f'<clipPath id="lang"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4"/></clipPath>\n',
+             '<g clip-path="url(#lang)">']
+    cursor = x
+    for i, (name, pct) in enumerate(langs):
+        seg = w * pct / 100
+        parts.append(f'<rect x="{cursor:.2f}" y="{y}" width="{seg:.2f}" height="{h}" '
+                     f'fill="{LANG_COLOURS.get(name, "#8b949e")}"/>')
+        cursor += seg
+    parts.append("</g>\n")
+    return "".join(parts)
+
+
+def laps_strip(theme: dict, data: dict) -> str:
+    """Compact lap counter: 1 commit = 1 lap, tyre rotating slowly."""
+    t = theme
+    cx, cy, r = 58, 50, 20
+    tyre = (
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["border"]}" stroke-width="6"/>\n'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["accent"]}" stroke-width="6" '
+        f'stroke-linecap="round" stroke-dasharray="31 95" transform="rotate(-90 {cx} {cy})">'
+        f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" '
+        f'to="360 {cx} {cy}" dur="14s" repeatCount="indefinite"/></circle>\n'
+    )
+    cols = [
+        (120, "LAPS THIS MONTH", fmt(data.get("month")), t["text"], 18),
+        (340, "LAPS THIS YEAR", fmt(data.get("year")), t["text"], 18),
+        (560, "FASTEST LAP", data.get("best") or "—", t["purple"], 14),
     ]
     body = tyre
-    for i, (label, value, colour, size) in enumerate(blocks):
-        top = 62 + i * 42
+    for x, label, value, colour, size in cols:
         body += (
-            f'<text x="26" y="{top}" font-family="{FONT}" font-size="10.5" '
-            f'letter-spacing="0.4" fill="{t["muted"]}">{esc(label)}</text>\n'
-            f'<text x="26" y="{top + 21}" font-family="{FONT}" font-size="{size}" '
-            f'font-weight="600" fill="{colour}" font-variant-numeric="tabular-nums">'
-            f'{esc(value)}</text>\n'
+            f'<text x="{x}" y="40" font-family="{FONT}" font-size="9" letter-spacing="0.6" '
+            f'fill="{t["muted"]}">{label}</text>\n'
+            f'<text x="{x}" y="66" font-family="{FONT}" font-size="{size}" font-weight="600" '
+            f'fill="{colour}" font-variant-numeric="tabular-nums">{esc(value)}</text>\n'
         )
     body += (
-        f'<text x="26" y="186" font-family="{FONT}" font-size="9.5" '
+        f'<text x="874" y="66" text-anchor="end" font-family="{FONT}" font-size="9" '
         f'fill="{t["muted"]}">1 commit = 1 lap</text>\n'
     )
-    aria = ("Lap counter: commits this month and this year, and the best single day, "
-            "1 commit = 1 lap")
-    return frame(theme, "laps", aria, body)
+    aria = ("Lap counter: commits this month and this year, the best single day, "
+            "and 1 commit = 1 lap")
+    return frame(theme, "laps", 900, 96, aria, body)
 
 
 # --------------------------------------------------------------------------- #
@@ -272,8 +315,9 @@ def laps_card(theme: dict, data: dict) -> str:
 
 def get(url: str, token: str, **params):
     resp = requests.get(
-        url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
-                      "User-Agent": UA}, params=params, timeout=20,
+        url, headers={"Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json", "User-Agent": UA},
+        params=params, timeout=20,
     )
     resp.raise_for_status()
     return resp.json()
@@ -298,7 +342,6 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
       totalPullRequestContributions
-      totalIssueContributions
       contributionCalendar {
         weeks { contributionDays { date contributionCount } }
       }
@@ -321,13 +364,15 @@ def collect(token: str) -> dict:
     cal = gql["user"]["contributionsCollection"]
 
     month_from = now - dt.timedelta(days=30)
-    gql_month = graphql(CONTRIB_QUERY, {"login": OWNER, "from": iso(month_from), "to": iso(now)}, token)
-    month_commits = gql_month["user"]["contributionsCollection"]["totalCommitContributions"]
+    month = graphql(CONTRIB_QUERY,
+                    {"login": OWNER, "from": iso(month_from), "to": iso(now)}, token)
+    month_commits = month["user"]["contributionsCollection"]["totalCommitContributions"]
 
-    days = [
-        d for week in cal["contributionCalendar"]["weeks"] for d in week["contributionDays"]
+    weeks = [
+        [{"date": d["date"], "count": d["contributionCount"]} for d in w["contributionDays"]]
+        for w in cal["contributionCalendar"]["weeks"]
     ]
-    best_day = max((d["contributionCount"] for d in days), default=0)
+    best_day = max((d["count"] for w in weeks for d in w), default=0)
 
     lang_bytes: dict[str, int] = {}
     for repo in mine[:30]:
@@ -336,8 +381,6 @@ def collect(token: str) -> dict:
                 lang_bytes[name] = lang_bytes.get(name, 0) + count
         except Exception:
             continue
-
-    langs = top_languages(lang_bytes)
 
     events = []
     for ev in get(f"{API}/users/{OWNER}/events/public", token, per_page=30):
@@ -358,12 +401,13 @@ def collect(token: str) -> dict:
             "commits": cal["totalCommitContributions"],
             "prs": cal["totalPullRequestContributions"],
         },
-        "languages": langs,
+        "languages": top_languages(lang_bytes),
         "laps": {
             "month": month_commits,
             "year": cal["totalCommitContributions"],
             "best": f"{best_day} contributions in a day" if best_day else "—",
         },
+        "weeks": weeks,
         "events": events,
     }
 
@@ -436,6 +480,7 @@ PLACEHOLDER = {
     "stats": {"repos": None, "stars": None, "followers": None, "commits": None, "prs": None},
     "languages": [],
     "laps": {"month": None, "year": None, "best": "—"},
+    "weeks": [],
     "events": [],
 }
 
@@ -476,9 +521,9 @@ def main() -> int:
     written = []
     for scheme, theme in THEMES.items():
         files = {
-            f"assets/cards/stats-{scheme}.svg": stats_card(theme, data["stats"]),
-            f"assets/cards/languages-{scheme}.svg": languages_card(theme, data["languages"]),
-            f"assets/cards/laps-{scheme}.svg": laps_card(theme, data["laps"]),
+            f"assets/cards/dashboard-{scheme}.svg":
+                dashboard_card(theme, data["stats"], data["weeks"], data["languages"]),
+            f"assets/cards/laps-{scheme}.svg": laps_strip(theme, data["laps"]),
         }
         for rel, content in files.items():
             if write_if_changed(out / rel, content):
