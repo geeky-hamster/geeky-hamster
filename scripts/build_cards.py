@@ -462,6 +462,8 @@ def update_activity(readme: Path, events: list[str]) -> bool:
     if MARK_START not in text or MARK_END not in text:
         print("  ! activity markers not found, README left alone")
         return False
+    # the profile page no longer covers security-lab; keep it out of the feed
+    events = [e for e in events if "security-lab" not in e]
     head, rest = text.split(MARK_START, 1)
     _, tail = rest.split(MARK_END, 1)
     block = "\n".join(events) if events else "_No public activity in the last 90 days._"

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" role="img" aria-label="Quote: simply, simply lovely, on taking the lead at Mexico 2017">
+  <line x1="0" y1="0.5" x2="900" y2="0.5" stroke="#8b949e" opacity="0.45"/>
+  <line x1="0" y1="95.5" x2="900" y2="95.5" stroke="#8b949e" opacity="0.45"/>
+  <text x="54" y="66" font-family="Georgia,'Times New Roman',serif" font-size="58" fill="#8b949e" opacity="0.55">&#8220;</text>
+  <text x="104" y="46" font-family="Georgia,'Times New Roman',serif" font-size="16" font-style="italic" fill="#c9d1d9">Simply, simply lovely.</text>
+  <text x="104" y="70" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" letter-spacing="1.1" fill="#8b949e">ON TAKING THE LEAD · MEXICO 2017</text>
+  <text x="846" y="60" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" fill="#ff7a1a">#33</text>
+</svg>

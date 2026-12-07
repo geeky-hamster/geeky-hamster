@@ -17,7 +17,8 @@
 | `assets/divider-{dark,light}.svg` | 900×10 checkered divider, fades right | Done |
 | `assets/cards/dashboard-{dark,light}.svg` | 900×260: four numbers, 52-week heatmap, language bar | Placeholder values |
 | `assets/cards/laps-{dark,light}.svg` | 900×96 lap counter | Placeholder values |
-| `assets/cards/wheel-{dark,light}.svg` | Unreferenced leftovers from an earlier pass | Ignore or delete |
+| `assets/icons/*.svg` | Six 24px stroke icons used in section headings | Done |
+| `assets/quote-{dark,light}.svg` | 900×96 pull-quote card (serif quote + mono attribution) | Done |
 | `scripts/build_cards.py` | Renders both cards from the API, refreshes activity | Tested offline, never run live |
 | `scripts/pin_actions.py` | Rewrites `uses:` lines to 40-char SHAs | Written; not needed — actions are already pinned |
 | `.github/workflows/update-profile.yml` | Twice-daily card render and commit | Pinned, unrun |
@@ -182,7 +183,9 @@ Only these. Everything else must come from a repo you actually read.
 | One 900×260 dashboard instead of a 2×2 card grid | Fewer, larger visuals read better and match current profile-README style |
 | Linux, Git, GitHub Actions lead the Stack row | Soham works closer to ops/security than to app development; never rank Python against Java on the page |
 | No emoji anywhere | Soham asked for none; headings are plain |
-| Hero sigil instead of a mascot | He disliked the ASCII hamster; the corner now holds a thin-line Deathly Hallows mark captioned "mischief managed" |
+| Crest and icon panel in the hero, no mascot | Soham disliked the ASCII hamster; the hero panel is a small crest over three icon rows (security / linux / devops) captioned "mischief managed" |
+| Section headings carry inline stroke icons | He asked for tasteful visual detail without leaving minimalism |
+| Pull-quote card between Stats and Projects | Quote lines were requested; a serif italic line with mono attribution reads as editorial, not decorative |
 | Verstappen references are quotes, not colours | Orange alone reads as McLaren, so the F1 signal is carried by verified radio lines ("simply, simply lovely") and #33 |
 
 ---

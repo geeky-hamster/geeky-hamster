@@ -13,7 +13,7 @@
 
 </div>
 
-## About
+## <img src="assets/icons/user.svg" width="18" height="18" align="absmiddle" alt=""> About
 
 MCA student in Mumbai, also reading for a BSc in Data Science at IIT Madras. I work closest to the systems layer — Linux, deployment, the plumbing that keeps something running — and I'm heading into security engineering: hardening what exists, then finding where it breaks.
 
@@ -24,7 +24,7 @@ MCA student in Mumbai, also reading for a BSc in Data Science at IIT Madras. I w
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img alt="" src="assets/divider-dark.svg" width="900"></picture>
 
-## Stack
+## <img src="assets/icons/cpu.svg" width="18" height="18" align="absmiddle" alt=""> Stack
 
 <p>
   <img alt="Linux" src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black&labelColor=161b22">
@@ -38,7 +38,7 @@ MCA student in Mumbai, also reading for a BSc in Data Science at IIT Madras. I w
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img alt="" src="assets/divider-dark.svg" width="900"></picture>
 
-## Stats
+## <img src="assets/icons/activity.svg" width="18" height="18" align="absmiddle" alt=""> Stats
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dashboard-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/cards/dashboard-light.svg"><img alt="GitHub dashboard: repositories, stars, followers, commits over the last year, a 52-week contribution heatmap and top languages" src="assets/cards/dashboard-dark.svg" width="900"></picture>
 
@@ -46,7 +46,9 @@ MCA student in Mumbai, also reading for a BSc in Data Science at IIT Madras. I w
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img alt="" src="assets/divider-dark.svg" width="900"></picture>
 
-## Projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/quote-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/quote-light.svg"><img alt="Quote: simply, simply lovely — on taking the lead, Mexico 2017" src="assets/quote-dark.svg" width="900"></picture>
+
+## <img src="assets/icons/layers.svg" width="18" height="18" align="absmiddle" alt=""> Projects
 
 <table>
 <tr>
@@ -89,7 +91,7 @@ Our Smart India Hackathon 2026 entry. I led the team.
 - **[LendLoop](https://github.com/geeky-hamster/LendLoop)** — peer-to-peer item sharing for a community. MCA project, not under active development. `Java 21` `Spring Boot` `React` `PostgreSQL` `Redis`
 - **[gruvxmo](https://github.com/geeky-hamster/gruvxmo)** — an xmonad configuration.
 
-## Recent activity
+## <img src="assets/icons/zap.svg" width="18" height="18" align="absmiddle" alt=""> Recent activity
 
 <!--ACTIVITY:START-->
 - created a branch in [security-lab](https://github.com/geeky-hamster/security-lab) · 5 hours ago
@@ -101,7 +103,7 @@ Our Smart India Hackathon 2026 entry. I led the team.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake.svg"><img alt="Contribution graph animated as a snake eating contributions" src="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake.svg" width="900"></picture>
 
-## Contact
+## <img src="assets/icons/at.svg" width="18" height="18" align="absmiddle" alt=""> Contact
 
 [GitHub](https://github.com/geeky-hamster)
 
