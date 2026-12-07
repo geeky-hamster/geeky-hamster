@@ -50,9 +50,9 @@
 <text x="446" y="470" font-size="12" font-weight="500" fill="#b5c8b2" text-anchor="end">BY BYTES</text>
 <defs><clipPath id="lang"><rect x="34" y="485" width="412" height="8" rx="4"/></clipPath></defs>
 <g clip-path="url(#lang)"><rect x="34" y="485" width="412" height="8" fill="#2a392d"/>
-<rect x="34.00" y="485" width="142.35" height="8" fill="#3572a5"/>
-<rect x="176.35" y="485" width="101.95" height="8" fill="#41b883"/>
-<rect x="278.30" y="485" width="50.43" height="8" fill="#f1e05a"/>
+<rect x="34.00" y="485" width="142.66" height="8" fill="#3572a5"/>
+<rect x="176.66" y="485" width="101.83" height="8" fill="#41b883"/>
+<rect x="278.49" y="485" width="50.37" height="8" fill="#f1e05a"/>
 </g>
 <circle cx="38" cy="513" r="4" fill="#3572a5"/>
 <text x="50" y="518" font-size="15" font-weight="500" fill="#f3f8ec">Python</text>
