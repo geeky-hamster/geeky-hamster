@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" role="img" aria-labelledby="t">
 <title id="t">Lap counter: commits this month and this year, the best single day, and 1 commit = 1 lap</title>
 <rect x="0.5" y="0.5" width="899" height="95" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
@@ -15,3 +16,22 @@
 <text x="560" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#8250df" font-variant-numeric="tabular-nums">9 contributions in a day</text>
 <text x="874" y="66" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#57606a">1 commit = 1 lap</text>
 </svg>
+=======
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" role="img" aria-labelledby="t">
+<title id="t">Lap counter: commits this month and this year, the best single day, and 1 commit = 1 lap</title>
+<rect x="0.5" y="0.5" width="899" height="95" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<circle cx="25" cy="20" r="3.5" fill="#e5534b" opacity="0.75"/>
+<circle cx="36" cy="20" r="3.5" fill="#d4a72c" opacity="0.75"/>
+<circle cx="47" cy="20" r="3.5" fill="#57ab5a" opacity="0.75"/>
+<text x="64" y="24" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#57606a"><tspan fill="#c2410c">$</tspan> laps</text>
+<circle cx="58" cy="50" r="20" fill="none" stroke="#d0d7de" stroke-width="6"/>
+<circle cx="58" cy="50" r="20" fill="none" stroke="#c2410c" stroke-width="6" stroke-linecap="round" stroke-dasharray="31 95" transform="rotate(-90 58 50)"><animateTransform attributeName="transform" type="rotate" from="0 58 50" to="360 58 50" dur="14s" repeatCount="indefinite"/></circle>
+<text x="120" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.6" fill="#57606a">LAPS THIS MONTH</text>
+<text x="120" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#24292f" font-variant-numeric="tabular-nums">11</text>
+<text x="340" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.6" fill="#57606a">LAPS THIS YEAR</text>
+<text x="340" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#24292f" font-variant-numeric="tabular-nums">79</text>
+<text x="560" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.6" fill="#57606a">FASTEST LAP</text>
+<text x="560" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#8250df" font-variant-numeric="tabular-nums">11 contributions in a day</text>
+<text x="874" y="66" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#57606a">1 commit = 1 lap</text>
+</svg>
+>>>>>>> 220121ce2ea1a66b1453fb1b8aeec73c1faa19fa
