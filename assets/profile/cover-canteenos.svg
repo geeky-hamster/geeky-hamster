@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="104" viewBox="0 0 410 104" role="img" aria-labelledby="t">
+  <title id="t">03 — Realtime systems</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0">
+      <stop stop-color="#281e18"/>
+      <stop offset="1" stop-color="#483327"/>
+    </linearGradient>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0v12" fill="none" stroke="#f8d3a7" stroke-opacity=".14"/>
+    </pattern>
+    <clipPath id="clip"><rect x=".5" y=".5" width="409" height="103" rx="10"/></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="409" height="103" rx="10" fill="url(#bg)" stroke="#765944"/>
+  <path d="M246 0h164v104H203z" fill="url(#grid)" clip-path="url(#clip)"/>
+  <g font-family="ui-monospace,Consolas,'Liberation Mono',monospace" fill="#ffd7a4" font-weight="700">
+    <text x="19" y="44" font-size="27" letter-spacing="-1">03</text>
+    <text x="20" y="75" font-size="19" letter-spacing=".8">REALTIME</text>
+  </g>
+  <g transform="translate(321 52)" fill="none" stroke="#ffd7a4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-68-23h17m-17 21h17m-17 21h17M-34-23h20l13 21 14 21h26M-34-2h73m-73 21h20L0-2l14-21h25" opacity=".55"/>
+    <rect x="-66" y="-30" width="31" height="13" rx="3" fill="#493328"/>
+    <rect x="-66" y="-9" width="31" height="13" rx="3" fill="#493328"/>
+    <rect x="-66" y="12" width="31" height="13" rx="3" fill="#493328"/>
+    <rect x="37" y="-31" width="31" height="59" rx="5" fill="#493328"/>
+    <path d="M46-20h13m-13 10h13m-12 9h11m-11 16 4 4 8-9" stroke-width="2"/>
+    <circle cy="-2" r="4" fill="#ffd7a4" stroke="none"/>
+  </g>
+</svg>

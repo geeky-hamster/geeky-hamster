@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="104" viewBox="0 0 410 104" role="img" aria-labelledby="t">
+  <title id="t">01 — Defensive AI</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0">
+      <stop stop-color="#17231b"/>
+      <stop offset="1" stop-color="#263d25"/>
+    </linearGradient>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0v12" fill="none" stroke="#d1ffa3" stroke-opacity=".13"/>
+    </pattern>
+    <clipPath id="clip"><rect x=".5" y=".5" width="409" height="103" rx="10"/></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="409" height="103" rx="10" fill="url(#bg)" stroke="#486144"/>
+  <path d="M246 0h164v104H203z" fill="url(#grid)" clip-path="url(#clip)"/>
+  <g font-family="ui-monospace,Consolas,'Liberation Mono',monospace" fill="#dbffa8" font-weight="700">
+    <text x="19" y="44" font-size="27" letter-spacing="-1">01</text>
+    <text x="20" y="75" font-size="19" letter-spacing=".8">DEFENSIVE AI</text>
+  </g>
+  <g transform="translate(318 52)" fill="none" stroke="#b3dc8e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-71-18h32l15 18h20m-67 18h32l15-18m18 0h36l12-18h25m-25 0v36h25" opacity=".58"/>
+    <circle cx="-71" cy="-18" r="3" fill="#dbffa8"/>
+    <circle cx="-71" cy="18" r="3" fill="#dbffa8" opacity=".6"/>
+    <circle cx="67" cy="-18" r="3" fill="#dbffa8"/>
+    <path d="M64 15l6 6m0-6-6 6" stroke="#f1bb84"/>
+    <path d="M0-30c7 6 15 8 24 9v18C24 11 14 21 0 29-14 21-24 11-24-3v-18c9-1 17-3 24-9z" fill="#16291a" stroke="#dbffa8"/>
+    <path d="m-9-1 6 6 12-14" stroke="#dbffa8" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,127 +1,94 @@
-<!--
-  Draft. Before publishing, work through EXECUTE_PLAN.md: four pitch lines and
-  the repo links below still need checking against the real repositories.
--->
-
-<div align="center">
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img alt="Systems and security console for Soham (geeky-hamster) in Mumbai" src="assets/hero-dark.svg" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile/hero-light.svg">
+  <img alt="The Security Workbench — Soham, security and systems. A geometric hamster on a radar display." src="assets/profile/hero-dark.svg" width="900">
 </picture>
 
-</div>
+I’m **Soham Khobrekar**, a security enthusiast in Mumbai. I work closest to the systems layer: running Linux, automating deployments, and building tools that help me understand where systems can fail and how to harden them.
 
-## <img src="assets/icons/user.svg" width="18" height="18" align="absmiddle" alt=""> About
+[**Selected work**](#selected-work) · [**GitHub stats**](#github-in-numbers) · [All repositories ↗](https://github.com/geeky-hamster?tab=repositories) · [LinkedIn ↗](https://www.linkedin.com/in/soham-khobrekar-112504k)
+
+## Selected work
 
 <table>
-<tr>
-<td width="55%" valign="top">
-
-MCA student in Mumbai, also reading for a BSc in Data Science at **IIT Madras**. I work closest to the systems layer — Linux, deployment, and the plumbing that keeps things running — steering toward **security engineering**: hardening what exists, then finding where it breaks.
-
-</td>
-<td width="45%" valign="top">
-
-- **Day to day:** Linux administration, the shell, Git, and GitHub Actions — closer to ops than app dev.
-- **Security focus:** threat modelling and hardening — finding the seam before someone else does.
-- **SIH 2026:** team lead — **BOUND** in the main round (results pending); **NETRA** for the internal qualifier.
-- **Off the clock:** Formula 1. *"If others start copying you, it's a compliment."*
-
-</td>
-</tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/geeky-hamster/ai-monitor"><img src="assets/profile/cover-ai-monitor.svg" alt="Defensive AI" width="410"><br><strong>AI Monitor ↗</strong></a><br>
+      An on-premises proxy that flags sensitive data in outbound AI prompts and enforces policy.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/geeky-hamster/EchoWraith"><img src="assets/profile/cover-echowraith.svg" alt="Wireless security" width="410"><br><strong>EchoWraith ↗</strong></a><br>
+      A Linux toolkit for authorised Wi-Fi security assessments.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/pratima1609/CanteenOS"><img src="assets/profile/cover-canteenos.svg" alt="Realtime systems" width="410"><br><strong>CanteenOS ↗</strong></a><br>
+      Multi-outlet food court ordering with one cart and live kitchen status.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/geeky-hamster/BOUND"><img src="assets/profile/cover-bound.svg" alt="Document provenance" width="410"><br><strong>BOUND ↗</strong></a><br>
+      An offline prototype for tracing document copies with post-quantum signatures, watermarks, and a signed ledger.
+    </td>
+  </tr>
 </table>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img alt="" src="assets/divider-dark.svg" width="900"></picture>
-
-## <img src="assets/icons/cpu.svg" width="18" height="18" align="absmiddle" alt=""> Stack
+## GitHub in numbers
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
-  <img alt="Core stack: Systems and Ops (Linux, Git, GitHub Actions, Shell), Security and Audit (Threat Models, Hardening, CodeQL, Dependabot), Backend and Data (Python, Spring Boot, PostgreSQL, Redis)" src="assets/stack-dark.svg" width="900">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/cards/dashboard-compact-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/cards/dashboard-compact-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cards/dashboard-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cards/dashboard-light.svg">
+  <img alt="GitHub stats: original public repositories, stars, followers, commit contributions over the past year, a contribution heatmap, and top languages by bytes of code." src="assets/cards/dashboard-dark.svg" width="900">
 </picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img alt="" src="assets/divider-dark.svg" width="900"></picture>
+<sub>Refreshed by GitHub Actions. Repository and star counts exclude forks. <a href="https://github.com/geeky-hamster#js-contribution-activity">View contribution activity ↗</a></sub>
 
-## <img src="assets/icons/activity.svg" width="18" height="18" align="absmiddle" alt=""> Stats
+### Recent public activity (UTC)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dashboard-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/cards/dashboard-light.svg"><img alt="GitHub dashboard: repositories, stars, followers, commits over the last year, a 52-week contribution sparkline and heatmap, and top languages" src="assets/cards/dashboard-dark.svg" width="900"></picture>
+<!--ACTIVITY:START-->
+- Pushed to [lendloop](https://github.com/geeky-hamster/lendloop) · 2026-12-07
+- Created a branch in [lendloop](https://github.com/geeky-hamster/lendloop) · 2026-12-07
+- Closed a pull request in [lendloop](https://github.com/geeky-hamster/lendloop) · 2026-12-07
+- Opened a pull request in [lendloop](https://github.com/geeky-hamster/lendloop) · 2026-12-07
+- Pushed to [cake-portfolio](https://github.com/geeky-hamster/cake-portfolio) · 2026-12-06
+<!--ACTIVITY:END-->
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/laps-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/cards/laps-light.svg"><img alt="Lap counter: commits this month and this year, and the best single day" src="assets/cards/laps-dark.svg" width="900"></picture>
+<details>
+<summary>Watch the contribution snake</summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg"><img alt="" src="assets/divider-dark.svg" width="900"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/quote-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/quote-light.svg"><img alt="Quote: simply, simply lovely — on taking the lead, Mexico 2017" src="assets/quote-dark.svg" width="900"></picture>
-
-## <img src="assets/icons/layers.svg" width="18" height="18" align="absmiddle" alt=""> Projects
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**<sub><code>P1</code></sub> · [AI Monitor](https://github.com/geeky-hamster/ai-monitor)**
-<!-- TODO(verify): repo slug and one-line pitch -->
-<br>*one line from the repo README*
-
-</td>
-<td width="50%" valign="top">
-
-**<sub><code>P2</code></sub> · [EchoWraith](https://github.com/geeky-hamster/EchoWraith)**
-<!-- TODO(verify): repo slug and one-line pitch -->
-<br>*one line from the repo README*
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**<sub><code>P3</code></sub> · [CanteenOS](https://github.com/geeky-hamster/CanteenOS)**
-<!-- TODO(verify): repo slug and one-line pitch -->
-<br>*one line from the repo README*
-
-</td>
-<td width="50%" valign="top">
-
-**<sub><code>P4</code></sub> · [BOUND](https://github.com/geeky-hamster/BOUND)**
-<br>Our Smart India Hackathon 2026 main-round entry. I led the team.
-
-</td>
-</tr>
-</table>
-
-<details open>
-<summary><b>More projects</b></summary>
-
-| Project | Notes |
-| :--- | :--- |
-| **[Sponnect](https://github.com/geeky-hamster/sponnect)** <!-- TODO(verify): may be InfluSpons --> | *one line from the repo README* |
-| **[Comment classifier](https://github.com/geeky-hamster/MLP_Project_Comment_Category_Prediction)** | NLP: sorting free-text comments into categories. |
-| **[LendLoop](https://github.com/geeky-hamster/LendLoop)** | Peer-to-peer item sharing for a community. MCA project, not under active development. `Java 21` `Spring Boot` `React` `PostgreSQL` `Redis` |
-| **[gruvxmo](https://github.com/geeky-hamster/gruvxmo)** | An xmonad configuration. |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake.svg">
+  <img alt="Animated snake winding through Soham’s GitHub contribution graph." src="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake.svg" width="900">
+</picture>
 
 </details>
 
-## <img src="assets/icons/zap.svg" width="18" height="18" align="absmiddle" alt=""> Recent activity
+## More from the workbench
 
-<!--ACTIVITY:START-->
-- pushed to [lendloop](https://github.com/geeky-hamster/lendloop) · 6 hours ago
-- created a branch in [lendloop](https://github.com/geeky-hamster/lendloop) · 6 hours ago
-- closed a pull request in [lendloop](https://github.com/geeky-hamster/lendloop) · 6 hours ago
-- opened a pull request in [lendloop](https://github.com/geeky-hamster/lendloop) · 6 hours ago
-<!--ACTIVITY:END-->
+| Project | What it does |
+| :--- | :--- |
+| **[Sponnect](https://github.com/geeky-hamster/sponnect)** | Campaigns and ad requests for creators and sponsors. |
+| **[Comment Classifier](https://github.com/geeky-hamster/MLP_Project_Comment_Category_Prediction)** | Categorises comments using text and engagement features. |
+| **[gruvxmo](https://github.com/geeky-hamster/gruvxmo)** | My Gruvbox-themed XMonad desktop configuration. |
+| **[LendLoop](https://github.com/geeky-hamster/lendloop)** | Peer-to-peer item sharing for a community; no longer active. |
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake.svg"><img alt="Contribution graph animated as a snake eating contributions" src="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake.svg" width="900"></picture>
+## About the builder
 
-## <img src="assets/icons/at.svg" width="18" height="18" align="absmiddle" alt=""> Contact
+I’m an MCA student and also pursuing a BSc in Data Science at **IIT Madras**. I led our **Smart India Hackathon 2026** team: **BOUND** was our main-round entry, and **NETRA** was built for the internal qualifier.
 
-[GitHub](https://github.com/geeky-hamster) · Mumbai, India
+- **Systems & delivery:** `Arch Linux` `Shell` `Git` `GitHub Actions`
+- **Defensive engineering:** Threat modelling, hardening, `CodeQL`, and `Dependabot`
+- **Backends & data:** `Python` `Spring Boot` `PostgreSQL` `Redis`
 
-<div align="center">
+> **“Build it. Question it.”** — my rule for the workbench.
 
-<sub>Every asset above is self-hosted and generated by GitHub Actions — zero third-party stat services.</sub>
-<br>
-<sub>"I am satisfied with my care."</sub>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile/quote-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/profile/quote-light.svg">
+  <img alt="Off the clock: “Simply, simply lovely.” — Max Verstappen, team radio." src="assets/profile/quote-dark.svg" width="900">
+</picture>
 
-</div>
+Always happy to talk Linux, defensive engineering, or Formula 1. **[Find me on LinkedIn ↗](https://www.linkedin.com/in/soham-khobrekar-112504k)**

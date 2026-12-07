@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="144" viewBox="0 0 900 144" role="img" aria-labelledby="t">
+  <title id="t">“Simply, simply lovely.” — Max Verstappen, team radio</title>
+  <defs>
+    <pattern id="checks" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(-19)">
+      <path d="M0 0h12v12H0zm12 12h12v12H12z" fill="#cceac4" opacity=".22"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#131b15"/>
+      <stop offset="1" stop-color="#131b15" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect x="1" y="1" width="898" height="142" rx="15"/></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="899" height="143" rx="15" fill="#131b15" stroke="#364739"/>
+  <g clip-path="url(#frame)">
+    <path d="M683 0h217v144H623z" fill="url(#checks)"/>
+    <path d="M683 0h217v144H623z" fill="url(#fade)"/>
+    <path d="M37 0h94" stroke="#cdf788" stroke-width="4"/>
+  </g>
+  <g font-family="ui-monospace,Consolas,'Liberation Mono',monospace" font-weight="600" letter-spacing="1.5">
+    <text x="37" y="39" fill="#cdf788" font-size="14">OFF THE CLOCK / TEAM RADIO</text>
+    <text x="39" y="115" fill="#b2c3ad" font-size="15">MAX VERSTAPPEN</text>
+  </g>
+  <text x="35" y="86" fill="#f3f8ec" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="39">“Simply, simply lovely.”</text>
+</svg>

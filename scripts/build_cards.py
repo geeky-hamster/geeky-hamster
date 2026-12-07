@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate the profile's self-hosted SVG stats and refresh the activity block.
 
-Two images are rendered, each in a dark and a light variant:
+Each card is rendered in a dark and a light variant:
 
-    assets/cards/dashboard-*.svg   900x310  four KPI tiles, 52-week sparkline +
-                                             contribution heatmap, language telemetry
-    assets/cards/laps-*.svg        900x112  pit-wall lap counter (1 commit = 1 lap)
+    assets/cards/dashboard-*.svg          wide GitHub stats and heatmap
+    assets/cards/dashboard-compact-*.svg  stacked layout for narrow screens
+    assets/cards/laps-*.svg               legacy lap counter
 
 Usage
     python scripts/build_cards.py               # normal run (needs GITHUB_TOKEN)
@@ -68,6 +68,19 @@ THEMES = {
     },
 }
 
+WORKBENCH_THEMES = {
+    "dark": {
+        "bg": "#131b15", "panel": "#1a251d", "border": "#37493a",
+        "text": "#f3f8ec", "muted": "#b5c8b2", "accent": "#cdf788",
+        "heat": ["#2a392d", "#3b5537", "#557d45", "#8ab760", "#cdf788"],
+    },
+    "light": {
+        "bg": "#f3f7ed", "panel": "#fafcf6", "border": "#c3d1bc",
+        "text": "#182b20", "muted": "#455e49", "accent": "#306238",
+        "heat": ["#e5eddf", "#c2dfad", "#91be79", "#5e964f", "#306238"],
+    },
+}
+
 # GitHub's own language colours, so the bar reads like the repo language bar.
 LANG_COLOURS = {
     "Java": "#b07219", "JavaScript": "#f1e05a", "TypeScript": "#3178c6",
@@ -107,26 +120,6 @@ def write_if_changed(path: Path, content: str) -> bool:
     return True
 
 
-def relative_time(when: dt.datetime, now: dt.datetime) -> str:
-    seconds = max(int((now - when).total_seconds()), 0)
-    if seconds < 60:
-        return "just now"
-    if seconds < 3600:
-        n = seconds // 60
-        return f"{n} minute{'s' if n != 1 else ''} ago"
-    if seconds < 86400:
-        n = seconds // 3600
-        return f"{n} hour{'s' if n != 1 else ''} ago"
-    days = seconds // 86400
-    if days < 30:
-        return f"{days} day{'s' if days != 1 else ''} ago"
-    months = days // 30
-    if months < 12:
-        return f"{months} month{'s' if months != 1 else ''} ago"
-    years = days // 365
-    return f"{years} year{'s' if years != 1 else ''} ago"
-
-
 # --------------------------------------------------------------------------- #
 # SVG scaffolding
 # --------------------------------------------------------------------------- #
@@ -157,200 +150,147 @@ def frame(theme: dict, name: str, width: int, height: int, aria: str, body: str,
     )
 
 
-def stat_tile(theme: dict, x: int, y: int, w: int, h: int, label: str, value: str,
-              sub: str, accent: str) -> str:
-    t = theme
-    return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" '
-        f'fill="{t["bay"]}" stroke="{t["border"]}"/>\n'
-        f'<rect x="{x + 12}" y="{y}" width="28" height="2.5" rx="1.2" fill="{accent}"/>\n'
-        f'<text x="{x + 12}" y="{y + 20}" font-family="{FONT}" font-size="9" '
-        f'letter-spacing="0.7" fill="{t["muted"]}">{esc(label)}</text>\n'
-        f'<text x="{x + 12}" y="{y + 48}" font-family="{FONT}" font-size="22" '
-        f'font-weight="600" fill="{t["text"]}" font-variant-numeric="tabular-nums">'
-        f'{esc(value)}</text>\n'
-        f'<text x="{x + w - 10}" y="{y + 48}" text-anchor="end" font-family="{FONT}" '
-        f'font-size="8.5" fill="{t["dim"]}">{esc(sub)}</text>\n'
-    )
-
-
-def sparkline(theme: dict, weeks: list, x: int, y: int, w: int, h: int) -> str:
-    """52-week weekly activity curve with area fill."""
-    t = theme
-    totals = [sum((d.get("count") or 0) for d in wk[:7]) for wk in (weeks or [])][-52:]
-    if not totals or max(totals) == 0:
-        return (
-            f'<line x1="{x}" y1="{y + h}" x2="{x + w}" y2="{y + h}" '
-            f'stroke="{t["border"]}" stroke-dasharray="2 3"/>\n'
-        )
-    n = len(totals)
-    peak = max(totals)
-    step = w / max(n - 1, 1)
-    pts = [(x + i * step, y + h - (val / peak) * (h - 2)) for i, val in enumerate(totals)]
-    line_pts = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
-    area_pts = f"{x:.1f},{y + h:.1f} {line_pts} {x + (n - 1) * step:.1f},{y + h:.1f}"
-    grad_id = f"spark-{t['bg'].strip('#')}"
-    return (
-        f'<defs><linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="{t["green"]}" stop-opacity="0.28"/>'
-        f'<stop offset="1" stop-color="{t["green"]}" stop-opacity="0"/>'
-        f'</linearGradient></defs>\n'
-        f'<polygon points="{area_pts}" fill="url(#{grad_id})"/>\n'
-        f'<polyline points="{line_pts}" fill="none" stroke="{t["green"]}" '
-        f'stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>\n'
-    )
-
-
 # --------------------------------------------------------------------------- #
 # cards
 # --------------------------------------------------------------------------- #
 
-def dashboard_card(theme: dict, data: dict, weeks: list, langs: list[tuple[str, float]]) -> str:
+def dashboard_card(theme: dict, data: dict, weeks: list, langs: list[tuple[str, float]],
+                   *, compact: bool = False) -> str:
     t = theme
-    body = []
+    width, height = (480, 599) if compact else (900, 352)
+    margin = 18 if compact else 22
+    gap = 12
+    cols = 2 if compact else 4
+    cell = (width - 2 * margin - (cols - 1) * gap) // cols
+    metrics = (
+        ("PUBLIC REPOS", "repos"), ("STARS", "stars"),
+        ("FOLLOWERS", "followers"), ("COMMITS / 12 MO", "commits"),
+    )
 
-    # sector bar: three thin timing colours across the top edge (decorative)
-    seg_w, gap = (860 - 8) / 3, 4
-    for i, colour in enumerate((t["purple"], t["green"], t["amber"])):
+    def panel(x: int, y: int, w: int, h: int) -> str:
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="11" '
+                f'fill="{t["panel"]}" stroke="{t["border"]}"/>\n')
+
+    def text(x: int, y: int, value: str, size: int = 16, *,
+             fill: str | None = None, weight: int = 500, right: bool = False) -> str:
+        anchor = ' text-anchor="end"' if right else ""
+        return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
+                f'fill="{fill or t["muted"]}"{anchor}>{esc(value)}</text>\n')
+
+    caption = f'AS OF {data["as_of"]} UTC' if data.get("as_of") else "GITHUB DATA"
+    body = [
+        f'<circle cx="{margin + 10}" cy="27" r="4" fill="{t["accent"]}"/>\n',
+        text(margin + 23, 32, "GITHUB TELEMETRY", 16, fill=t["text"], weight=700),
+        text(width - margin - 5, 32, caption, 13, right=True),
+    ]
+    for i, (label, key) in enumerate(metrics):
+        x = margin + i % cols * (cell + gap)
+        y = 54 + i // cols * 100
+        body.extend((
+            panel(x, y, cell, 88),
+            text(x + 16, y + 28, label, 16, weight=600),
+            text(x + 14, y + 72, fmt(data.get(key)), 44,
+                 fill=t["accent"] if key == "commits" else t["text"], weight=700),
+        ))
+
+    chart_x, chart_y = margin, 254 if compact else 154
+    chart_w = width - 2 * margin if compact else 570
+    chart_h = 176
+    total = sum((day.get("count") or 0) for week in weeks[-52:] for day in week[:7])
+    count = f"{total:,} / 52 WEEKS" if weeks else "NO DATA"
+    body.extend((
+        panel(chart_x, chart_y, chart_w, chart_h),
+        text(chart_x + 16, chart_y + 28, "CONTRIBUTIONS", 16, fill=t["text"], weight=700),
+        text(chart_x + chart_w - 16, chart_y + 28, count, 14, right=True),
+        heatmap(t, weeks, chart_x + 16, chart_y + 64,
+                cell=6 if compact else 8, step_x=8 if compact else 10.4),
+        text(chart_x + 16, chart_y + 157, "LESS", 12),
+        text(chart_x + 117, chart_y + 157, "MORE", 12),
+    ))
+    for i, shade in enumerate(t["heat"]):
         body.append(
-            f'<rect x="{20 + i * (seg_w + gap):.1f}" y="38" width="{seg_w:.1f}" '
-            f'height="2.5" rx="1.2" fill="{colour}"/>\n'
+            f'<rect x="{chart_x + 54 + 11 * i}" y="{chart_y + 148}" width="8" '
+            f'height="8" rx="1" fill="{shade}"/>\n'
         )
 
-    # left 2x2 recessed KPI tiles
-    body.append(stat_tile(t, 20, 52, 138, 64, "REPOS", fmt(data.get("repos")), "public", t["cyan"]))
-    body.append(stat_tile(t, 166, 52, 138, 64, "STARS", fmt(data.get("stars")), "earned", t["amber"]))
-    body.append(stat_tile(t, 20, 124, 138, 64, "FOLLOWERS", fmt(data.get("followers")), "network", t["purple"]))
-    body.append(stat_tile(t, 166, 124, 138, 64, "COMMITS · 12M", fmt(data.get("commits")), "52w", t["green"]))
-
-    # right panel: 52-week velocity sparkline + heatmap
-    body.append(
-        f'<rect x="318" y="52" width="562" height="136" rx="8" '
-        f'fill="{t["bay"]}" stroke="{t["border"]}"/>\n'
-        f'<text x="334" y="68" font-family="{FONT}" font-size="9" '
-        f'letter-spacing="0.7" fill="{t["muted"]}">CONTRIBUTION TELEMETRY</text>\n'
-    )
-
-    days = [d for w in (weeks or [])[-52:] for d in w[:7]]
-    total_contribs = sum((d.get("count") or 0) for d in days)
-    active_days = sum(1 for d in days if (d.get("count") or 0) > 0)
-    peak_day = max(((d.get("count") or 0) for d in days), default=0)
-    summary = f"52W {total_contribs}  ·  ACTIVE {active_days}D  ·  PEAK {peak_day}/D" if days else "52W —"
-    body.append(
-        f'<text x="864" y="68" text-anchor="end" font-family="{FONT}" font-size="8.5" '
-        f'letter-spacing="0.5" fill="{t["dim"]}">{esc(summary)}</text>\n'
-    )
-
-    body.append(sparkline(t, weeks, 334, 72, 530, 12))
-    body.append(heatmap(t, weeks, 334, 105))
-
-    body.append(
-        f'<text x="748" y="182" font-family="{FONT}" font-size="8" fill="{t["dim"]}">less</text>\n'
-    )
-    for i in range(5):
+    lang_x, lang_y = (margin, 442) if compact else (chart_x + chart_w + gap, chart_y)
+    lang_w = width - margin - lang_x
+    head = langs[:3]
+    body.extend((
+        panel(lang_x, lang_y, lang_w, 139 if compact else chart_h),
+        text(lang_x + 16, lang_y + 28, "TOP LANGUAGES", 16, fill=t["text"], weight=700),
+        text(lang_x + lang_w - 16, lang_y + 28, "BY BYTES", 12, right=True),
+        language_bar(t, head, lang_x + 16, lang_y + 43, lang_w - 32, 8),
+    ))
+    for i, (name, pct) in enumerate(head):
+        y = lang_y + 76 + i * 23
+        colour = LANG_COLOURS.get(name, t["muted"])
+        label = name if len(name) <= 19 else name[:18].rstrip() + "…"
         body.append(
-            f'<rect x="{772 + i * 11}" y="175" width="7" height="7" rx="1.5" '
-            f'fill="{t["heat"][i]}"/>\n'
+            f'<circle cx="{lang_x + 20}" cy="{y - 5}" r="4" fill="{colour}"/>\n'
         )
-    body.append(
-        f'<text x="832" y="182" font-family="{FONT}" font-size="8" fill="{t["dim"]}">more</text>\n'
+        body.append(text(lang_x + 32, y, label, 15, fill=t["text"]))
+        body.append(text(lang_x + lang_w - 16, y, f"{pct:.0f}%", 15, right=True))
+    if not head:
+        body.append(text(lang_x + 16, lang_y + 76, "No language data", 15))
+
+    aria = "; ".join(f"{fmt(data.get(key))} {label.lower()}" for label, key in metrics)
+    aria += f". Contribution heatmap: {count.lower()}. Top languages by bytes."
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="t">\n'
+        f'<title id="t">{esc(aria)}</title>\n'
+        f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="16" '
+        f'fill="{t["bg"]}" stroke="{t["border"]}"/>\n'
+        f'<g font-family="{FONT}" font-variant-numeric="tabular-nums">\n'
+        + "".join(body) + '</g>\n</svg>\n'
     )
 
-    # bottom panel: top languages stacked bar + inline legend
-    body.append(
-        f'<rect x="20" y="198" width="860" height="86" rx="8" '
-        f'fill="{t["bay"]}" stroke="{t["border"]}"/>\n'
-        f'<text x="36" y="218" font-family="{FONT}" font-size="9" '
-        f'letter-spacing="0.7" fill="{t["muted"]}">LANGUAGE DISTRIBUTION</text>\n'
-        f'<text x="864" y="218" text-anchor="end" font-family="{FONT}" font-size="8.5" '
-        f'letter-spacing="0.6" fill="{t["dim"]}">TOP BY BYTES</text>\n'
-    )
-    body.append(language_bar(t, langs, 36, 230, 828, 9))
-    if len(langs) > 3:
-        head = [(n, round(p)) for n, p in langs[:3]]
-        other_pct = max(100 - sum(p for _, p in head), 0)
-        items = head + [("other", other_pct)]
-    else:
-        items = [(n, round(p)) for n, p in langs]
-    for i, (name, pct) in enumerate(items):
-        x = 36 + i * 207
-        colour = t["muted"] if name == "other" else LANG_COLOURS.get(name, "#8b949e")
-        body.append(
-            f'<circle cx="{x + 4}" cy="260" r="4" fill="{colour}"/>\n'
-            f'<text x="{x + 15}" y="264" font-family="{FONT}" font-size="10.5" '
-            f'fill="{t["text"]}">{esc(name)}</text>\n'
-            f'<text x="{x + 118}" y="264" font-family="{FONT}" font-size="10.5" '
-            f'fill="{t["muted"]}" font-variant-numeric="tabular-nums">{pct}%</text>\n'
-        )
 
-    body.append(
-        f'<text x="20" y="300" font-family="{FONT}" font-size="8.5" letter-spacing="0.4" '
-        f'fill="{t["dim"]}">self-hosted · rendered from the GitHub API twice a day</text>\n'
-        f'<text x="880" y="300" text-anchor="end" font-family="{FONT}" font-size="8.5" '
-        f'letter-spacing="0.6" fill="{t["dim"]}">github.com/{esc(OWNER)}</text>\n'
-    )
-
-    aria = ("GitHub dashboard: public repositories, stars, followers and commits over the last "
-            "year, a 52-week contribution sparkline and heatmap, and top languages by bytes of code")
-    return frame(theme, "github --telemetry", 900, 312, aria, "".join(body), "LAST 52 WEEKS")
-
-
-def heatmap(theme: dict, weeks: list, x0: int, y0: int, cell: int = 8, step: int = 10) -> str:
-    """One <path> per intensity level - 364 <rect>s would blow the 30 KB budget."""
-    t = theme
+def heatmap(theme: dict, weeks: list, x0: int, y0: int, *, cell: int, step_x: float) -> str:
+    """Use one compact path per intensity level; weeks begin on Sunday."""
     out = []
     if not weeks:
-        weeks = [[{"date": "", "count": 0} for _ in range(7)] for _ in range(52)]
-    weeks = weeks[-52:]  # keep the most recent year, including the partial week
+        weeks = [[{"count": 0}] * 7 for _ in range(52)]
 
-    buckets: dict[int, list[str]] = {0: [], 1: [], 2: [], 3: [], 4: []}
+    buckets: list[list[str]] = [[] for _ in range(5)]
     last_month = None
-    for wi, week in enumerate(weeks):
-        first = week[0].get("date") if week else None
-        if first and len(first) == 10:
-            month = first[5:7]
-            if month != last_month:
-                out.append(
-                    f'<text x="{x0 + wi * step}" y="{y0 - 5}" font-family="{FONT}" '
-                    f'font-size="8" fill="{t["muted"]}">{MONTHS[int(month) - 1]}</text>'
-                )
-                last_month = month
+    last_label_week = -4
+    for wi, week in enumerate(weeks[-52:]):
+        x = f"{x0 + wi * step_x:g}"
         for di, day in enumerate(week[:7]):
+            date = dt.date.fromisoformat(day["date"]) if day.get("date") else None
+            if date and date.month != last_month and wi - last_label_week >= 4:
+                out.append(
+                    f'<text x="{x}" y="{y0 - 7}" font-size="11" fill="{theme["muted"]}">'
+                    f'{MONTHS[date.month - 1]}</text>\n'
+                )
+                last_month, last_label_week = date.month, wi
+            row = (date.weekday() + 1) % 7 if date else di
             count = day.get("count") or 0
-            level = 0 if count <= 0 else 1 if count <= 2 else 2 if count <= 5 else 3 if count <= 9 else 4
-            buckets[level].append(f'M{x0 + wi * step} {y0 + di * step}h{cell}v{cell}h-{cell}z')
+            level = sum(count > threshold for threshold in (0, 2, 5, 9))
+            buckets[level].append(f'M{x} {y0 + row * 10}h{cell}v{cell}h-{cell}z')
 
-    for level, squares in buckets.items():
+    for level, squares in enumerate(buckets):
         if squares:
-            out.append(f'<path d="{"".join(squares)}" fill="{t["heat"][level]}"/>')
+            out.append(f'<path d="{"".join(squares)}" fill="{theme["heat"][level]}"/>\n')
     return "".join(out)
 
 
 def language_bar(theme: dict, langs: list[tuple[str, float]], x: int, y: int,
                  w: int, h: int) -> str:
-    t = theme
-    if not langs:
-        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4.5" fill="{t["track"]}"/>\n'
     parts = [
-        f'<clipPath id="lang"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4.5"/></clipPath>\n',
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4.5" fill="{t["track"]}"/>\n',
-        '<g clip-path="url(#lang)">',
+        f'<defs><clipPath id="lang"><rect x="{x}" y="{y}" width="{w}" height="{h}" '
+        f'rx="{h / 2:g}"/></clipPath></defs>\n',
+        f'<g clip-path="url(#lang)"><rect x="{x}" y="{y}" width="{w}" height="{h}" '
+        f'fill="{theme["heat"][0]}"/>\n',
     ]
     cursor = float(x)
-    for i, (name, pct) in enumerate(langs):
+    for name, pct in langs:
         seg = w * pct / 100
         parts.append(f'<rect x="{cursor:.2f}" y="{y}" width="{seg:.2f}" height="{h}" '
-                     f'fill="{LANG_COLOURS.get(name, "#8b949e")}"/>')
-        if i > 0 and seg > 2:
-            parts.append(f'<line x1="{cursor:.2f}" y1="{y}" x2="{cursor:.2f}" y2="{y + h}" '
-                         f'stroke="{t["bay"]}" stroke-width="1.5"/>')
+                     f'fill="{LANG_COLOURS.get(name, theme["muted"])}"/>\n')
         cursor += seg
-    remainder = (x + w) - cursor
-    if remainder > 0.5:
-        parts.append(f'<line x1="{cursor:.2f}" y1="{y}" x2="{cursor:.2f}" y2="{y + h}" '
-                     f'stroke="{t["bay"]}" stroke-width="1.5"/>')
-        parts.append(f'<rect x="{cursor:.2f}" y="{y}" width="{remainder:.2f}" height="{h}" '
-                     f'fill="{t["muted"]}"/>')
     parts.append("</g>\n")
     return "".join(parts)
 
@@ -480,11 +420,12 @@ def collect(token: str) -> dict:
             continue
 
     events = []
+    excluded_repos = {f"{OWNER}/{OWNER}".lower(), f"{OWNER}/security-lab".lower()}
     for ev in get(f"{API}/users/{OWNER}/events/public", token, per_page=30):
         repo = ev.get("repo", {}).get("name", "")
-        if repo.lower() == f"{OWNER}/geeky-hamster".lower():
+        if not repo or repo.lower() in excluded_repos:
             continue
-        line = event_line(ev, repo, now)
+        line = event_line(ev, repo)
         if line:
             events.append(line)
         if len(events) == 5:
@@ -497,6 +438,7 @@ def collect(token: str) -> dict:
             "followers": user.get("followers", gql["user"]["followers"]["totalCount"]),
             "commits": cal["totalCommitContributions"],
             "prs": cal["totalPullRequestContributions"],
+            "as_of": now.date().isoformat(),
         },
         "languages": top_languages(lang_bytes),
         "laps": {
@@ -524,7 +466,7 @@ def top_languages(lang_bytes: dict[str, int]) -> list[tuple[str, float]]:
     return [(name, bytes_ / total * 100) for name, bytes_ in ranked]
 
 
-def event_line(ev: dict, repo: str, now: dt.datetime) -> str | None:
+def event_line(ev: dict, repo: str) -> str | None:
     kind = ev.get("type", "")
     url = f"https://github.com/{repo}"
     name = repo.split("/")[-1]
@@ -532,7 +474,6 @@ def event_line(ev: dict, repo: str, now: dt.datetime) -> str | None:
         when = dt.datetime.fromisoformat(ev["created_at"].replace("Z", "+00:00"))
     except Exception:
         return None
-    ago = relative_time(when, now)
     if kind == "PushEvent":
         what = "pushed to"
     elif kind == "PullRequestEvent":
@@ -545,7 +486,7 @@ def event_line(ev: dict, repo: str, now: dt.datetime) -> str | None:
         what = "published a release in"
     else:
         return None
-    return f"- {what} [{name}]({url}) · {ago}"
+    return f"- {what.capitalize()} [{name}]({url}) · {when.date().isoformat()}"
 
 
 # --------------------------------------------------------------------------- #
@@ -559,8 +500,6 @@ def update_activity(readme: Path, events: list[str]) -> bool:
     if MARK_START not in text or MARK_END not in text:
         print("  ! activity markers not found, README left alone")
         return False
-    # the profile page no longer covers security-lab; keep it out of the feed
-    events = [e for e in events if "security-lab" not in e]
     head, rest = text.split(MARK_START, 1)
     _, tail = rest.split(MARK_END, 1)
     block = "\n".join(events) if events else "_No public activity in the last 90 days._"
@@ -623,9 +562,12 @@ def main() -> int:
 
     written = []
     for scheme, theme in THEMES.items():
+        workbench = WORKBENCH_THEMES[scheme]
         files = {
             f"assets/cards/dashboard-{scheme}.svg":
-                dashboard_card(theme, data["stats"], data["weeks"], data["languages"]),
+                dashboard_card(workbench, data["stats"], data["weeks"], data["languages"]),
+            f"assets/cards/dashboard-compact-{scheme}.svg":
+                dashboard_card(workbench, data["stats"], data["weeks"], data["languages"], compact=True),
             f"assets/cards/laps-{scheme}.svg": laps_strip(theme, data["laps"]),
         }
         for rel, content in files.items():
