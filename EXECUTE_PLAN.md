@@ -158,7 +158,7 @@ Only these. Everything else must come from a repo you actually read.
 
 - Name Soham; GitHub `geeky-hamster`; Mumbai, India.
 - MCA student in Mumbai; pursuing a BSc in Data Science at IIT Madras; previously BCA.
-- Positioning: cybersecurity enthusiast, aiming at security engineering. Interests: secure backends, distributed systems, blockchain, Formula 1.
+- Positioning: cybersecurity, DevOps and Linux administration, aiming at security engineering. Interests: secure backends, distributed systems, blockchain, Formula 1. He does not consider himself a strong programmer; do not rank Python against Java anywhere on the page.
 - **Team lead** of his Smart India Hackathon 2026 team.
 - **SIH 2026:** they built **BOUND** for the main round — **results not yet announced**. Earlier, for the internal qualifier, they built **NETRA**: disaster-rescue orchestration and telemetry mapping. Never describe NETRA as an SIH main-round project.
 - Resume projects: AI Monitor, EchoWraith, BOUND, LendLoop, an NLP comment-categorisation project, CanteenOS, Sponnect.
@@ -180,8 +180,9 @@ Only these. Everything else must come from a repo you actually read.
 | "Fastest lap" counts contributions, not commits | The daily calendar the API exposes counts all contribution types |
 | Certifications section omitted | No resume file, so no verify links |
 | One 900×260 dashboard instead of a 2×2 card grid | Fewer, larger visuals read better and match current profile-README style |
-| Python leads the Stack row, Java second | Soham: Python is his stronger language |
+| Linux, Git, GitHub Actions lead the Stack row | Soham works closer to ops/security than to app development; never rank Python against Java on the page |
 | No emoji anywhere | Soham asked for none; headings are plain |
+| Hero sigil instead of a mascot | He disliked the ASCII hamster; the corner now holds a thin-line Deathly Hallows mark captioned "mischief managed" |
 | Verstappen references are quotes, not colours | Orange alone reads as McLaren, so the F1 signal is carried by verified radio lines ("simply, simply lovely") and #33 |
 
 ---
