@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="112" viewBox="0 0 900 112" role="img" aria-labelledby="t">
+=======
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" role="img" aria-labelledby="t">
+>>>>>>> 86b7bec0697b79573b6c35e494494e4d130b3d88
 <title id="t">Lap counter: commits this month and this year, the best single day, and 1 commit = 1 lap</title>
 <rect x="0.5" y="0.5" width="899" height="111" rx="10" fill="#161b22" stroke="#30363d"/>
 <circle cx="22" cy="21" r="3.5" fill="#ff5f56" opacity="0.8"/>
