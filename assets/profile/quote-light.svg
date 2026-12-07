@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="144" viewBox="0 0 900 144" role="img" aria-labelledby="t">
-  <title id="t">“Simply, simply lovely.” — Max Verstappen, team radio</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="244" viewBox="0 0 900 244" role="img" aria-labelledby="t">
+  <title id="t">“If you have a lot of stress you are going to die sooner, so I am going to be 250 years old.” — Max Verstappen</title>
   <defs>
     <pattern id="checks" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(-19)">
       <path d="M0 0h12v12H0zm12 12h12v12H12z" fill="#508254" opacity=".23"/>
@@ -8,17 +8,21 @@
       <stop stop-color="#f3f7ed"/>
       <stop offset="1" stop-color="#f3f7ed" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="frame"><rect x="1" y="1" width="898" height="142" rx="15"/></clipPath>
+    <clipPath id="frame"><rect x="1" y="1" width="898" height="242" rx="15"/></clipPath>
   </defs>
-  <rect x=".5" y=".5" width="899" height="143" rx="15" fill="#f3f7ed" stroke="#c3d1bc"/>
+  <rect x=".5" y=".5" width="899" height="243" rx="15" fill="#f3f7ed" stroke="#c3d1bc"/>
   <g clip-path="url(#frame)">
-    <path d="M683 0h217v144H623z" fill="url(#checks)"/>
-    <path d="M683 0h217v144H623z" fill="url(#fade)"/>
-    <path d="M37 0h94" stroke="#437633" stroke-width="4"/>
+    <path d="M628 0h272v244H550z" fill="url(#checks)"/>
+    <path d="M628 0h272v244H550z" fill="url(#fade)"/>
+    <path d="M37 0h94" stroke="#2e623a" stroke-width="4"/>
   </g>
   <g font-family="ui-monospace,Consolas,'Liberation Mono',monospace" font-weight="600" letter-spacing="1.5">
-    <text x="37" y="39" fill="#2e623a" font-size="14">OFF THE CLOCK / TEAM RADIO</text>
-    <text x="39" y="115" fill="#455e49" font-size="15">MAX VERSTAPPEN</text>
+    <text x="37" y="39" fill="#2e623a" font-size="14">OFF THE CLOCK / FORMULA 1</text>
+    <text x="39" y="222" fill="#455e49" font-size="15">MAX VERSTAPPEN</text>
   </g>
-  <text x="35" y="86" fill="#182b20" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="39">“Simply, simply lovely.”</text>
+  <text id="quotation" fill="#182b20" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="40">
+    <tspan x="35" y="88">“If you have a lot of stress</tspan>
+    <tspan x="35" y="138">you are going to die sooner,</tspan>
+    <tspan x="35" y="188">so I am going to be <tspan fill="#2e623a" font-weight="700">250 years old.</tspan>”</tspan>
+  </text>
 </svg>

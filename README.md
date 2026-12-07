@@ -4,7 +4,7 @@
   <img alt="The Security Workbench — Soham, security and systems. A geometric hamster on a radar display." src="assets/profile/hero-dark.svg" width="900">
 </picture>
 
-I’m **Soham Khobrekar**, a security enthusiast in Mumbai. I work closest to the systems layer: running Linux, automating deployments, and building tools that help me understand where systems can fail and how to harden them.
+I’m **Soham Khobrekar**, a security enthusiast in Mumbai. I explore the field hands-on: running Linux, automating deployments, and building tools to understand how systems fail and how to make them harder to break.
 
 [**Selected work**](#selected-work) · [**GitHub stats**](#github-in-numbers) · [All repositories ↗](https://github.com/geeky-hamster?tab=repositories) · [LinkedIn ↗](https://www.linkedin.com/in/soham-khobrekar-112504k)
 
@@ -80,15 +80,17 @@ I’m **Soham Khobrekar**, a security enthusiast in Mumbai. I work closest to th
 I’m an MCA student and also pursuing a BSc in Data Science at **IIT Madras**. I led our **Smart India Hackathon 2026** team: **BOUND** was our main-round entry, and **NETRA** was built for the internal qualifier.
 
 - **Systems & delivery:** `Arch Linux` `Shell` `Git` `GitHub Actions`
-- **Defensive engineering:** Threat modelling, hardening, `CodeQL`, and `Dependabot`
+- **Security interests:** Threat modelling, hardening, `CodeQL`, and `Dependabot`
 - **Backends & data:** `Python` `Spring Boot` `PostgreSQL` `Redis`
 
 > **“Build it. Question it.”** — my rule for the workbench.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/profile/quote-compact-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/profile/quote-compact-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/quote-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/profile/quote-light.svg">
-  <img alt="Off the clock: “Simply, simply lovely.” — Max Verstappen, team radio." src="assets/profile/quote-dark.svg" width="900">
+  <img alt="Off the clock: “If you have a lot of stress you are going to die sooner, so I am going to be 250 years old.” — Max Verstappen." src="assets/profile/quote-dark.svg" width="900">
 </picture>
 
-Always happy to talk Linux, defensive engineering, or Formula 1. **[Find me on LinkedIn ↗](https://www.linkedin.com/in/soham-khobrekar-112504k)**
+Always happy to talk Linux, security, or Formula 1. **[Find me on LinkedIn ↗](https://www.linkedin.com/in/soham-khobrekar-112504k)**

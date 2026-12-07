@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="235" viewBox="0 0 480 235" role="img" aria-labelledby="t">
+  <title id="t">“If you have a lot of stress you are going to die sooner, so I am going to be 250 years old.” — Max Verstappen</title>
+  <defs>
+    <pattern id="checks" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(-19)">
+      <path d="M0 0h12v12H0zm12 12h12v12H12z" fill="#cceac4" opacity=".22"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#131b15"/>
+      <stop offset="1" stop-color="#131b15" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect x="1" y="1" width="478" height="233" rx="15"/></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="479" height="234" rx="15" fill="#131b15" stroke="#364739"/>
+  <g clip-path="url(#frame)">
+    <path d="M405 0h75v235H324z" fill="url(#checks)"/>
+    <path d="M405 0h75v235H324z" fill="url(#fade)"/>
+    <path d="M25 0h64" stroke="#cdf788" stroke-width="4"/>
+  </g>
+  <g font-family="ui-monospace,Consolas,'Liberation Mono',monospace" font-weight="600" letter-spacing="1">
+    <text x="25" y="37" fill="#cdf788" font-size="20">OFF THE CLOCK / F1</text>
+    <text x="26" y="219" fill="#b2c3ad" font-size="19">MAX VERSTAPPEN</text>
+  </g>
+  <text id="quotation" fill="#f3f8ec" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="28">
+    <tspan x="24" y="76">“If you have a lot of stress</tspan>
+    <tspan x="24" y="113">you are going to die sooner,</tspan>
+    <tspan x="24" y="149">so I am going to be</tspan>
+    <tspan x="24" y="185" fill="#cdf788" font-size="32" font-weight="700">250 years old.”</tspan>
+  </text>
+</svg>
