@@ -160,6 +160,9 @@ timeline
 ## 🔥 Recent activity
 
 <!--ACTIVITY:START-->
+- closed a pull request in [lendloop](https://github.com/geeky-hamster/lendloop) · 1 hour ago
+- opened a pull request in [lendloop](https://github.com/geeky-hamster/lendloop) · 1 hour ago
+- pushed to [cake-portfolio](https://github.com/geeky-hamster/cake-portfolio) · 1 day ago
 <!--ACTIVITY:END-->
 
 <p align="center">
