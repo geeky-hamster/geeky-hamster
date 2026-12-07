@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="hero-title">
+  <title id="hero-title">Terminal intro: Soham, MCA student in Mumbai and aspiring security engineer. Focus: secure backends, distributed systems, blockchain, cybersecurity. Projects: LendLoop, AI Monitor, EchoWraith, BOUND, CanteenOS, Sponnect, NLP comment classifier.</title>
+  <defs>
+    <clipPath id="cut1"><rect x="46" y="77" width="67" height="18"><animate attributeName="width" from="0" to="67" begin="0.2s" dur="0.35s" fill="freeze"/></rect></clipPath>
+    <clipPath id="cut2"><rect x="46" y="98" width="455" height="18"><animate attributeName="width" from="0" to="455" begin="0.6s" dur="0.9s" fill="freeze"/></rect></clipPath>
+    <clipPath id="cut3"><rect x="46" y="119" width="124" height="18"><animate attributeName="width" from="0" to="124" begin="1.7s" dur="0.3s" fill="freeze"/></rect></clipPath>
+    <clipPath id="cut4"><rect x="46" y="140" width="523" height="18"><animate attributeName="width" from="0" to="523" begin="2.1s" dur="0.7s" fill="freeze"/></rect></clipPath>
+    <clipPath id="cut5"><rect x="46" y="161" width="131" height="18"><animate attributeName="width" from="0" to="131" begin="3.0s" dur="0.3s" fill="freeze"/></rect></clipPath>
+    <clipPath id="cut6"><rect x="46" y="182" width="613" height="18"><animate attributeName="width" from="0" to="613" begin="3.4s" dur="0.85s" fill="freeze"/></rect></clipPath>
+    <clipPath id="cut7"><rect x="46" y="203" width="207" height="18"><animate attributeName="width" from="0" to="207" begin="4.5s" dur="0.35s" fill="freeze"/></rect></clipPath>
+    <clipPath id="cut8"><rect x="46" y="224" width="279" height="18"><animate attributeName="width" from="0" to="279" begin="4.9s" dur="0.6s" fill="freeze"/></rect></clipPath>
+  </defs>
+
+  <rect x="20.5" y="20.5" width="859" height="259" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <line x1="20" y1="62" x2="880" y2="62" stroke="#d0d7de"/>
+  <circle cx="40" cy="42" r="5" fill="#ff5f56" opacity="0.8"/>
+  <circle cx="54" cy="42" r="5" fill="#ffbd2e" opacity="0.8"/>
+  <circle cx="68" cy="42" r="5" fill="#27c93f" opacity="0.8"/>
+  <text x="88" y="46" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#57606a">geeky-hamster@mumbai: ~</text>
+
+  <rect x="676" y="90" width="170" height="122" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="3 4"/>
+  <text x="761" y="128" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#c2410c" xml:space="preserve">(\_/)</text>
+  <text x="761" y="150" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#c2410c" xml:space="preserve">(o.o)</text>
+  <text x="761" y="172" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#c2410c" xml:space="preserve">(")_(")</text>
+  <text x="761" y="196" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.5" fill="#57606a">STILL SPINNING</text>
+
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" xml:space="preserve">
+    <g clip-path="url(#cut1)"><text x="46" y="90" fill="#24292f"><tspan fill="#c2410c">$</tspan> whoami</text></g>
+    <g clip-path="url(#cut2)"><text x="46" y="111" fill="#57606a">soham :: MCA student · builder · aspiring security engineer</text></g>
+    <g clip-path="url(#cut3)"><text x="46" y="132" fill="#24292f"><tspan fill="#c2410c">$</tspan> cat focus.txt</text></g>
+    <g clip-path="url(#cut4)"><text x="46" y="153" fill="#57606a">secure backends · distributed systems · blockchain · cybersecurity</text></g>
+    <g clip-path="url(#cut5)"><text x="46" y="174" fill="#24292f"><tspan fill="#c2410c">$</tspan> ls ~/projects</text></g>
+    <g clip-path="url(#cut6)"><text x="46" y="195" fill="#0969da">LendLoop AI-Monitor EchoWraith BOUND CanteenOS Sponnect NLP-Comment-Classifier</text></g>
+    <g clip-path="url(#cut7)"><text x="46" y="216" fill="#24292f"><tspan fill="#c2410c">$</tspan> sudo hamster-wheel --spin</text></g>
+    <g clip-path="url(#cut8)"><text x="46" y="237" fill="#24292f"><tspan fill="#1a7f37">[ok]</tspan> lights out · shipping continues</text></g>
+  </g>
+
+  <rect x="46" y="246" width="8" height="14" fill="#c2410c">
+    <animate attributeName="opacity" values="1;0;1" dur="1.1s" begin="5.6s" repeatCount="indefinite"/>
+  </rect>
+</svg>
