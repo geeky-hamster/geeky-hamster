@@ -8,10 +8,10 @@
 <circle cx="58" cy="50" r="20" fill="none" stroke="#30363d" stroke-width="6"/>
 <circle cx="58" cy="50" r="20" fill="none" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round" stroke-dasharray="31 95" transform="rotate(-90 58 50)"><animateTransform attributeName="transform" type="rotate" from="0 58 50" to="360 58 50" dur="14s" repeatCount="indefinite"/></circle>
 <text x="120" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.6" fill="#8b949e">LAPS THIS MONTH</text>
-<text x="120" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#c9d1d9" font-variant-numeric="tabular-nums">9</text>
+<text x="120" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#c9d1d9" font-variant-numeric="tabular-nums">11</text>
 <text x="340" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.6" fill="#8b949e">LAPS THIS YEAR</text>
-<text x="340" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#c9d1d9" font-variant-numeric="tabular-nums">77</text>
+<text x="340" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#c9d1d9" font-variant-numeric="tabular-nums">79</text>
 <text x="560" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.6" fill="#8b949e">FASTEST LAP</text>
-<text x="560" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#a371f7" font-variant-numeric="tabular-nums">9 contributions in a day</text>
+<text x="560" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#a371f7" font-variant-numeric="tabular-nums">11 contributions in a day</text>
 <text x="874" y="66" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#8b949e">1 commit = 1 lap</text>
 </svg>
