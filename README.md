@@ -92,6 +92,9 @@ Our Smart India Hackathon 2026 entry. I led the team.
 ## Recent activity
 
 <!--ACTIVITY:START-->
+- closed a pull request in [lendloop](https://github.com/geeky-hamster/lendloop) · 2 hours ago
+- opened a pull request in [lendloop](https://github.com/geeky-hamster/lendloop) · 2 hours ago
+- pushed to [cake-portfolio](https://github.com/geeky-hamster/cake-portfolio) · 1 day ago
 <!--ACTIVITY:END-->
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake.svg"><img alt="Contribution graph animated as a snake eating contributions" src="https://raw.githubusercontent.com/geeky-hamster/geeky-hamster/output/github-snake.svg" width="900"></picture>
