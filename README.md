@@ -106,7 +106,6 @@ MCA student in Mumbai, also reading for a BSc in Data Science at **IIT Madras**.
 ## <img src="assets/icons/zap.svg" width="18" height="18" align="absmiddle" alt=""> Recent activity
 
 <!--ACTIVITY:START-->
-- created a branch in [security-lab](https://github.com/geeky-hamster/security-lab) · 5 hours ago
 - pushed to [lendloop](https://github.com/geeky-hamster/lendloop) · 6 hours ago
 - created a branch in [lendloop](https://github.com/geeky-hamster/lendloop) · 6 hours ago
 - closed a pull request in [lendloop](https://github.com/geeky-hamster/lendloop) · 6 hours ago
