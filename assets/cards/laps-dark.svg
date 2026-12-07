@@ -1,17 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="112" viewBox="0 0 900 112" role="img" aria-labelledby="t">
 <title id="t">Lap counter: commits this month and this year, the best single day, and 1 commit = 1 lap</title>
-<rect x="0.5" y="0.5" width="899" height="95" rx="10" fill="#161b22" stroke="#30363d"/>
-<circle cx="25" cy="20" r="3.5" fill="#ff5f56" opacity="0.75"/>
-<circle cx="36" cy="20" r="3.5" fill="#ffbd2e" opacity="0.75"/>
-<circle cx="47" cy="20" r="3.5" fill="#27c93f" opacity="0.75"/>
-<text x="64" y="24" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" fill="#8b949e"><tspan fill="#ff7a1a">$</tspan> laps</text>
-<circle cx="58" cy="50" r="20" fill="none" stroke="#30363d" stroke-width="6"/>
-<circle cx="58" cy="50" r="20" fill="none" stroke="#ff7a1a" stroke-width="6" stroke-linecap="round" stroke-dasharray="31 95" transform="rotate(-90 58 50)"><animateTransform attributeName="transform" type="rotate" from="0 58 50" to="360 58 50" dur="14s" repeatCount="indefinite"/></circle>
-<text x="120" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.6" fill="#8b949e">LAPS THIS MONTH</text>
-<text x="120" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#c9d1d9" font-variant-numeric="tabular-nums">11</text>
-<text x="340" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.6" fill="#8b949e">LAPS THIS YEAR</text>
-<text x="340" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" font-weight="600" fill="#c9d1d9" font-variant-numeric="tabular-nums">79</text>
-<text x="560" y="40" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.6" fill="#8b949e">FASTEST LAP</text>
-<text x="560" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#a371f7" font-variant-numeric="tabular-nums">11 contributions in a day</text>
-<text x="874" y="66" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" fill="#8b949e">1 commit = 1 lap</text>
+<rect x="0.5" y="0.5" width="899" height="111" rx="10" fill="#161b22" stroke="#30363d"/>
+<circle cx="22" cy="21" r="3.5" fill="#ff5f56" opacity="0.8"/>
+<circle cx="34" cy="21" r="3.5" fill="#ffbd2e" opacity="0.8"/>
+<circle cx="46" cy="21" r="3.5" fill="#27c93f" opacity="0.8"/>
+<text x="64" y="25" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" fill="#8b949e"><tspan fill="#ff7a1a">$</tspan> telemetry --laps</text>
+<text x="878" y="25" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="0.8" fill="#6e7681">1 COMMIT = 1 LAP</text>
+<rect x="20" y="38" width="860" height="62" rx="8" fill="#0b0f14" stroke="#30363d"/>
+<circle cx="62" cy="69" r="22" fill="none" stroke="#30363d" stroke-width="6"/>
+<circle cx="62" cy="69" r="14" fill="none" stroke="#30363d" stroke-width="1" opacity="0.6"/>
+<circle cx="62" cy="69" r="22" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-linecap="round" stroke-dasharray="33 105" transform="rotate(-90 62 69)"><animateTransform attributeName="transform" type="rotate" from="0 62 69" to="360 62 69" dur="12s" repeatCount="indefinite"/></circle>
+<circle cx="62" cy="69" r="22" fill="none" stroke="#a371f7" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="15 123" transform="rotate(90 62 69)"><animateTransform attributeName="transform" type="rotate" from="0 62 69" to="360 62 69" dur="12s" repeatCount="indefinite"/></circle>
+<g stroke="#8b949e" stroke-width="1.2" opacity="0.55">
+  <line x1="62" y1="57" x2="62" y2="81"/>
+  <line x1="50" y1="69" x2="74" y2="69"/>
+  <animateTransform attributeName="transform" type="rotate" from="0 62 69" to="360 62 69" dur="12s" repeatCount="indefinite"/>
+</g>
+<circle cx="62" cy="69" r="4.5" fill="#0b0f14" stroke="#ff7a1a" stroke-width="2"/>
+<line x1="104" y1="48" x2="104" y2="90" stroke="#30363d" stroke-dasharray="2 3"/>
+<circle cx="118" cy="55" r="2.5" fill="#ff7a1a"/>
+<text x="126" y="58" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" letter-spacing="0.7" fill="#8b949e">SECTOR 1 · THIS MONTH</text>
+<text x="116" y="84" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#e6edf3" font-variant-numeric="tabular-nums">11</text>
+<line x1="312" y1="48" x2="312" y2="90" stroke="#30363d" stroke-dasharray="2 3"/>
+<circle cx="326" cy="55" r="2.5" fill="#3fb950"/>
+<text x="334" y="58" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" letter-spacing="0.7" fill="#8b949e">SECTOR 2 · THIS YEAR</text>
+<text x="324" y="84" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="600" fill="#e6edf3" font-variant-numeric="tabular-nums">79</text>
+<line x1="520" y1="48" x2="520" y2="90" stroke="#30363d" stroke-dasharray="2 3"/>
+<circle cx="534" cy="55" r="2.5" fill="#a371f7"/>
+<text x="542" y="58" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" letter-spacing="0.7" fill="#8b949e">SECTOR 3 · FASTEST LAP</text>
+<text x="532" y="84" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" font-weight="600" fill="#a371f7" font-variant-numeric="tabular-nums">11 contributions in a day</text>
+<rect x="842" y="64" width="5" height="5" fill="#30363d"/>
+<rect x="847" y="64" width="5" height="5" fill="#161b22"/>
+<rect x="852" y="64" width="5" height="5" fill="#30363d"/>
+<rect x="857" y="64" width="5" height="5" fill="#161b22"/>
+<rect x="842" y="69" width="5" height="5" fill="#161b22"/>
+<rect x="847" y="69" width="5" height="5" fill="#30363d"/>
+<rect x="852" y="69" width="5" height="5" fill="#161b22"/>
+<rect x="857" y="69" width="5" height="5" fill="#30363d"/>
 </svg>

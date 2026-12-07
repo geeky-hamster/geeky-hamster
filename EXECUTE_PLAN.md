@@ -4,7 +4,7 @@
 
 **Owner:** Soham — GitHub `geeky-hamster`, user id `110613129`, Mumbai.
 **Source plan:** `github-portfolio-agent-plan (1).md` in this folder (git-ignored; section numbers below refer to it).
-**Revised:** 2026-12-07 after Soham changed the positioning — security-forward, LendLoop demoted, security-lab and the security-posture/race-log sections dropped, stats rebuilt as one dashboard.
+**Revised:** 2026-12-08 — the hero is now a neofetch-style card with the Arch logo, the four pitch lines are written from the repos, and the card script's language bar was polished.
 
 ---
 
@@ -12,8 +12,8 @@
 
 | Path | What it is | State |
 |------|------------|-------|
-| `README.md` | The profile page (106 lines) | Draft. Four pitch lines are placeholders; repo slugs unverified |
-| `assets/hero-{dark,light}.svg` | 900×300 animated terminal hero | Done |
+| `README.md` | The profile page (105 lines) | Pitches written; repo slugs partly verified (CanteenOS lives under `pratima1609`) |
+| `assets/hero-{dark,light}.svg` | 900×380 neofetch card: Arch ASCII art, eight key/value rows, colour swatches | Done |
 | `assets/divider-{dark,light}.svg` | 900×10 checkered divider, fades right | Done |
 | `assets/cards/dashboard-{dark,light}.svg` | 900×260: four numbers, 52-week heatmap, language bar | Placeholder values |
 | `assets/cards/laps-{dark,light}.svg` | 900×96 lap counter | Placeholder values |
@@ -25,18 +25,20 @@
 | `.github/workflows/snake.yml` | Contribution snake to the `output` branch | Pinned, unrun |
 | `.github/dependabot.yml`, `requirements.txt` | Weekly actions + pip updates | Done |
 
-Nothing has been pushed. No repository exists on GitHub yet.
+Nothing has been pushed from this machine. The repo already exists at `geeky-hamster/geeky-hamster`; local `main` is ahead of `origin/main` and `git push origin main` publishes it.
 
-Run this first:
+Run this first — read-only, no side effects:
 
 ```bash
 cd "D:/Projects/github-page"
 git status 2>/dev/null || echo "not a git repo yet"
 grep -rn "@[0-9a-f]\{40\}" .github/workflows/ | wc -l    # expect 3
-grep -rn "one line from the repo" README.md | wc -l      # expect 4
-python scripts/build_cards.py --placeholder             # sanity check, no API
+grep -rn "one line from the repo\|TODO(verify)" README.md | wc -l   # expect 0
+python -c "import ast; ast.parse(open('scripts/build_cards.py').read()); print('script ok')"
 gh auth status
 ```
+
+Do **not** run `scripts/build_cards.py --placeholder` to check it: it renders placeholder numbers over the four committed cards and the real values are only restored by regenerating from the API. The parse check above is the safe version.
 
 ---
 
@@ -60,33 +62,30 @@ If authentication fails, stop and tell Soham. That is the only acceptable reason
 
    | Shown as | Assumed slug | Note |
    |----------|--------------|------|
-   | BOUND (P1) | `BOUND` | SIH 2026 main entry |
-   | AI Monitor (P2) | `ai-monitor` | |
-   | EchoWraith (P3) | `EchoWraith` | |
-   | CanteenOS (P4) | `CanteenOS` | |
+   | AI Monitor (P1) | `ai-monitor` | |
+   | EchoWraith (P2) | `EchoWraith` | |
+   | CanteenOS (P3) | `pratima1609/CanteenOS` | Not under `geeky-hamster` — confirmed on the page |
+   | BOUND (P4) | `BOUND` | SIH 2026 main entry |
    | Sponnect | `sponnect` | May be `InfluSpons` — confirm, do not assume |
    | Comment classifier | `MLP_Project_Comment_Category_Prediction` | |
-   | LendLoop | `LendLoop` | MCA project, not active |
+   | LendLoop | `lendloop` | MCA project, not active; slug is lowercase |
    | gruvxmo | `gruvxmo` | |
 
-2. **Write the four pitch lines.** Replace each `*one line from the repo README*` with one sentence taken from what the code actually does — AI Monitor, EchoWraith, CanteenOS and Sponnect. BOUND already has a true line (the SIH entry). Never describe a feature you did not see. If a repo is empty or unclear, drop it from the page rather than inventing a description.
+2. **Spot-check the pitch lines.** All four have been written from the repo READMEs (AI Monitor: HTTPS proxy that classifies PII at the prompt; EchoWraith: Linux WiFi auditing; CanteenOS: multi-outlet ordering; Sponnect: creator–sponsor campaigns). BOUND's line names `ML-KEM-768` / `ML-DSA-65` and the four-node ledger. Re-read each repo before publishing and correct anything the code no longer does — never describe a feature you did not see.
 
 3. **Confirm the emphasis order.** P1–P4 are the featured cards, in this order: AI Monitor, EchoWraith, CanteenOS, BOUND, with LendLoop last in the list. Soham asked that SIH stop reading as the page's headline achievement, so BOUND sits at P4; the other three are a guess from repo names. Ask him to reorder if he disagrees — it is a two-minute edit.
 
 4. **Check the SIH wording.** The About section says he led the team, BOUND was the main-round entry with results still out, and NETRA was built for the internal qualifier. All four are his own statements — do not add a placement, a prize, or a selection claim anywhere.
 
-5. **Publish.**
+5. **Publish.** The repo already exists, so this is a push:
 
    ```bash
-   git init -b main
-   git config user.name "geeky-hamster"
-   git config user.email "110613129+geeky-hamster@users.noreply.github.com"
    git add -A
-   git commit -m "feat: profile README with terminal hero and self-hosted stats"
-   gh repo create geeky-hamster/geeky-hamster --public --source=. --push --description "Profile README"
+   git commit -m "feat: profile README"
+   git push origin main
    ```
 
-   If the repo already exists, add it as a remote and push instead. The name must be exactly `geeky-hamster`.
+   If push fails with a proxy/403 error, the sandbox has no egress — run the same commands on the host.
 
 6. **Run both workflows once and fix failures.**
 
@@ -183,7 +182,8 @@ Only these. Everything else must come from a repo you actually read.
 | One 900×260 dashboard instead of a 2×2 card grid | Fewer, larger visuals read better and match current profile-README style |
 | Linux, Git, GitHub Actions lead the Stack row | Soham works closer to ops/security than to app development; never rank Python against Java on the page |
 | No emoji anywhere | Soham asked for none; headings are plain |
-| Crest and icon panel in the hero, no mascot | Soham disliked the ASCII hamster; the hero panel is a small crest over three icon rows (security / linux / devops) captioned "mischief managed" |
+| Crest and icon panel in the hero, no mascot | Soham disliked the ASCII hamster; the crest was later replaced — see the next row |
+| Hero is a neofetch card with the Arch ASCII logo | Soham asked for "neofetch style... use arch btw". The logo replaced the crest panel; art width is pinned with `textLength` and indentation uses non-breaking spaces so the logo keeps its shape in every renderer |
 | Section headings carry inline stroke icons | He asked for tasteful visual detail without leaving minimalism |
 | Pull-quote card between Stats and Projects | Quote lines were requested; a serif italic line with mono attribution reads as editorial, not decorative |
 | Verstappen references are quotes, not colours | Orange alone reads as McLaren, so the F1 signal is carried by verified radio lines ("simply, simply lovely") and #33 |

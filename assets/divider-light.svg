@@ -1,19 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="10" viewBox="0 0 900 10" role="img" aria-labelledby="divider-title">
-  <title id="divider-title">Decorative checkered divider</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="20" viewBox="0 0 900 20" role="img" aria-labelledby="divider-title">
+  <title id="divider-title">Decorative telemetry checkered divider</title>
   <defs>
-    <pattern id="checker" width="10" height="10" patternUnits="userSpaceOnUse">
-      <rect width="5" height="5" fill="#d0d7de"/>
-      <rect x="5" width="5" height="5" fill="#f6f8fa"/>
-      <rect y="5" width="5" height="5" fill="#f6f8fa"/>
-      <rect x="5" y="5" width="5" height="5" fill="#d0d7de"/>
+    <pattern id="checker-light" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#d0d7de"/>
+      <rect x="4" width="4" height="4" fill="#f6f8fa"/>
+      <rect y="4" width="4" height="4" fill="#f6f8fa"/>
+      <rect x="4" y="4" width="4" height="4" fill="#d0d7de"/>
     </pattern>
-    <linearGradient id="fade-right" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="track-fade-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d0d7de" stop-opacity="0.9"/>
+      <stop offset="0.65" stop-color="#d0d7de" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#d0d7de" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="check-fade-light" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.78" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="#ffffff" stop-opacity="0.6"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="1"/>
     </linearGradient>
   </defs>
-  <rect width="900" height="10" fill="url(#checker)"/>
-  <rect width="900" height="10" fill="url(#fade-right)"/>
+  <rect x="0" y="6" width="120" height="8" rx="2" fill="url(#checker-light)"/>
+  <rect x="0" y="6" width="120" height="8" fill="url(#check-fade-light)"/>
+  <circle cx="132" cy="10" r="2.2" fill="#8250df"/>
+  <circle cx="142" cy="10" r="2.2" fill="#1a7f37"/>
+  <circle cx="152" cy="10" r="2.2" fill="#c2410c"/>
+  <line x1="166" y1="10" x2="900" y2="10" stroke="url(#track-fade-light)" stroke-width="1"/>
 </svg>
