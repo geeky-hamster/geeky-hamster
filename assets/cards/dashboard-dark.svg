@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="352" viewBox="0 0 900 352" role="img" aria-labelledby="t">
-<title id="t">36 public repos; 12 stars; 4 followers; 87 commits / 12 mo. Contribution heatmap: 120 / 52 weeks. Top languages by bytes.</title>
+<title id="t">36 public repos; 11 stars; 4 followers; 87 commits / 12 mo. Contribution heatmap: 120 / 52 weeks. Top languages by bytes.</title>
 <rect x=".5" y=".5" width="899" height="351" rx="16" fill="#131b15" stroke="#37493a"/>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-variant-numeric="tabular-nums">
 <circle cx="32" cy="27" r="4" fill="#cdf788"/>
@@ -10,7 +10,7 @@
 <text x="36" y="126" font-size="44" font-weight="700" fill="#f3f8ec">36</text>
 <rect x="239" y="54" width="205" height="88" rx="11" fill="#1a251d" stroke="#37493a"/>
 <text x="255" y="82" font-size="16" font-weight="600" fill="#b5c8b2">STARS</text>
-<text x="253" y="126" font-size="44" font-weight="700" fill="#f3f8ec">12</text>
+<text x="253" y="126" font-size="44" font-weight="700" fill="#f3f8ec">11</text>
 <rect x="456" y="54" width="205" height="88" rx="11" fill="#1a251d" stroke="#37493a"/>
 <text x="472" y="82" font-size="16" font-weight="600" fill="#b5c8b2">FOLLOWERS</text>
 <text x="470" y="126" font-size="44" font-weight="700" fill="#f3f8ec">4</text>
